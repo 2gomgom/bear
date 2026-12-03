@@ -412,6 +412,10 @@
   .lbCount{ text-align:center; color:#fff; font-size:12.5px; margin-top:10px; opacity:0.85; }
   #lightboxImg{ touch-action:pan-y; }
   .hidden{ display:none !important; }
+#wardrobeEditBody .we-custom-guide{display:grid;gap:7px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg-soft);font-size:12px;line-height:1.6}
+#wardrobeEditBody .we-custom-guide p{margin:0;color:var(--text-muted);overflow-wrap:anywhere}
+#wardrobeEditBody .we-guide-actions{display:flex;gap:7px;flex-wrap:wrap}
+#wardrobeEditBody .we-guide-actions .we-btn{border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:7px 12px}
 </style>
 <style>
 .tgx{--ink:#000;--ink-soft:rgba(0,0,0,.6);--glass:rgba(255,255,255,.16);--glass-strong:rgba(255,255,255,.26);--glass-line:rgba(0,0,0,.16);--card-bg:rgba(255,255,255,.34);--accent:#1f7a6d;display:block;width:min(100%,1100px);margin:24px auto;container-type:inline-size;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;text-align:left;line-height:1.4;-webkit-text-size-adjust:100%}
@@ -458,6 +462,37 @@
 #wardrobeSection .tgx-copy,#wardrobeSection .tgx-arrow,#wardrobeEditBody .tgx-copy{color:var(--wardrobe-button-ink,var(--ink))}
 #wardrobeEditBody details label[hidden]{display:none!important} #wardrobeEditBody details label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0} #wardrobeEditBody details input[type=color]{width:44px;height:32px;padding:2px} #wardrobeEditBody details input[type=range]{width:min(180px,100%)}
 
+/* Stage 6.7: post category row, independent guide and disclosure buttons. */
+#wardrobeSection{width:100%;min-width:0;margin:0;padding:0;border:0;background:transparent}
+#wardrobeSection[hidden],#wardrobeSection>#wardrobeContent[hidden]{display:none!important}
+#wardrobeSection>.wardrobe-prop{align-items:flex-start;border-bottom:0}
+#wardrobeSection{border-bottom:1px solid var(--border)}
+#wardrobeSection .wardrobe-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:0;min-width:0}
+#wardrobeSection .wardrobe-pill{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0;min-height:34px;margin:0;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-soft);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;line-height:1.45;text-align:center;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+#wardrobeSection #wardrobeToggle{flex:0 1 auto}
+#wardrobeSection #wardrobeToggle::after{content:'+';flex:none;color:var(--text-muted);font:400 16px/1 Arial,sans-serif}
+#wardrobeSection #wardrobeToggle[aria-expanded="true"]::after{content:'−'}
+#wardrobeSection #wardrobeToggle.custom-skin::after{color:currentColor}
+#wardrobeSection #wardrobeToggle.custom-skin{box-shadow:var(--wardrobe-toggle-shadow,none)}
+#wardrobeSection #wardrobeToggleLabel{min-width:0;overflow-wrap:anywhere}
+#wardrobeSection .tgx-custom-nav[hidden],#wardrobeSection .tgx-foot[hidden],#wardrobeSection .tgx-dots[hidden]{display:none!important}
+#wardrobeSection .tgx-custom-nav.tgx-single-status .tgx-foot{justify-content:flex-end;min-height:0}
+#wardrobeSection .tgx-custom-nav.tgx-single-status{padding:0;margin:0;font-size:11px}
+#wardrobeSection #wardrobeGuideDownload{flex:0 0 auto;padding:7px 9px;background:var(--surface);color:var(--text-muted);font-size:11px;font-weight:500;white-space:nowrap}
+#wardrobeSection .wardrobe-pill:focus-visible{outline:2px solid var(--text-muted);outline-offset:2px}
+@media(hover:hover){#wardrobeSection .wardrobe-pill:hover{background:var(--gray-bg)}}
+#wardrobeSection>#wardrobeContent{min-width:0;padding:6px 0 14px;overflow-wrap:anywhere}
+#wardrobeSection>#wardrobeContent>.tgx{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(14px,2.2vw,22px);width:100%;margin:0}
+#wardrobeSection>#wardrobeContent>.tgx>.tgx-set{gap:clamp(12px,2.2cqi,20px)}
+#wardrobeSection .tgx-set.active{margin:0}
+
+/* Stage 6.4: custom template navigation and editor help */
+#wardrobeSection .tgx-custom-nav{padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+#wardrobeSection .tgx-custom-nav .tgx-stage[hidden]{display:none!important}
+#wardrobeSection .tgx-custom-nav .tgx-foot{padding:0;gap:8px;min-height:32px}
+#wardrobeSection .tgx-custom-nav .tgx-arrow{position:static;transform:none;flex:none}
+#wardrobeSection .tgx-custom-actions{display:flex;justify-content:flex-end;gap:8px}
+#wardrobeEditBody .we-custom-help{font-size:12px;line-height:1.6;color:var(--text-muted);background:var(--bg-soft);border-radius:8px;padding:10px}
 /* Stage 6.1: wardrobe editor only */
 #wardrobeEditor[hidden],#wardrobeEditBody [hidden]{display:none!important}
 #wardrobeEditor{margin:14px 0 0;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
@@ -997,7 +1032,16 @@
       </div>
     </div>
 
-    <details id="wardrobeSection" hidden><summary>페어 옷장</summary><div id="wardrobeContent"></div></details>
+    <div id="wardrobeSection" hidden>
+      <div class="prop wardrobe-prop">
+        <div class="prop-label">페어 옷장</div>
+        <div class="prop-body wardrobe-controls">
+          <button type="button" id="wardrobeToggle" class="wardrobe-pill" aria-expanded="false" aria-controls="wardrobeContent"><span id="wardrobeToggleLabel">페어 옷장</span></button>
+          <button type="button" id="wardrobeGuideDownload" class="wardrobe-pill" title="AI용 커스텀 HTML 제작 가이드 TXT 다운로드" aria-label="AI용 제작 가이드 TXT 다운로드" onclick="downloadWardrobeGuide()"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg><span>AI 제작 가이드</span></button>
+        </div>
+      </div>
+      <div id="wardrobeContent" hidden></div>
+    </div>
     <div class="prop hidden" id="detailMemoWrap" style="margin-top:16px;">
       <div class="prop-label"><span class="heart-icon" id="detailMemoHeartIcon">❤︎</span></div>
       <div class="prop-body"><div id="detailMemo" style="font-size:13.5px; color:var(--text-muted); white-space:pre-wrap; line-height:1.6;"></div></div>
@@ -1848,8 +1892,7 @@ function closeModal(id){
   document.getElementById(id).classList.remove('show');
   if(id==='detailModal'){
     ++wardrobeRequest; currentDetailId=null;
-    const section=document.getElementById('wardrobeSection'); section.hidden=true; section.open=false; section.ontoggle=null;
-    document.getElementById('wardrobeContent').replaceChildren();
+    resetWardrobeViewer();
   }
   if(id==='lockModal'){lockTargetId=null;document.getElementById('lockPwInput').value='';}
   if(id==='detailModal' || id==='lockModal'){
@@ -3784,7 +3827,7 @@ async function openDetail(id, fromHistory=false){
     history[fromHistory?'replaceState':'pushState'](null,'',postUrl(id));
   }
   if(img.locked){
-    if(!unlocked[id]){++wardrobeRequest;currentDetailId=null;document.getElementById('detailModal').classList.remove('show');document.getElementById('wardrobeContent').replaceChildren();openLockModal(id); return; }
+    if(!unlocked[id]){++wardrobeRequest;currentDetailId=null;document.getElementById('detailModal').classList.remove('show');resetWardrobeViewer();openLockModal(id); return; }
     img = unlocked[id];
   }
   currentDetailId = id;
@@ -3915,23 +3958,86 @@ function applyWardrobeDesign(root,raw){
  return d;
 }
 
+const wardrobeCustomGuide="곰카이브 페어 옷장 | AI용 커스텀 HTML 제작 가이드\n\n아래 규격에 맞춰 내가 원하는 디자인의 페어 옷장 템플릿을 HTML 파일 하나로 만들어 줘. 디자인과 CSS만 작성하고 실제 이미지·이름·프롬프트는 곰카이브에서 자동으로 넣도록 비워 둬. 기존에 등록한 슬라이드도 다시 입력하지 않고 그대로 연동돼.\n\n1. 한 슬라이드 분량의 HTML 조각과 \u003cstyle> 내부 CSS로 작성해 줘. 전체 40,000자 이하, UTF-8 .html 파일로 제공해 줘. html/head/body 문서 틀은 필요 없어.\n2. 이미지 위치는 빈 div에 data-slot=\"image\"를 지정해 줘(생략하면 기본 이미지 영역 사용). 이미지 태그나 이미지 URL을 직접 넣지 마.\n3. 왼쪽 이름 left_name, 왼쪽 프롬프트 left_prompt, 오른쪽 이름 right_name, 오른쪽 프롬프트 right_prompt를 각각 빈 div 또는 span의 data-slot 속성값으로 지정해 줘. 네 슬롯은 반드시 각각 한 번씩 사용해 줘.\n4. 복사 버튼이 필요하면 button에 data-copy=\"left_prompt\" 또는 data-copy=\"right_prompt\"를 지정해 줘. 클릭 동작과 버튼 문구는 곰카이브가 처리해. 슬라이드 이동과 공개 여부도 곰카이브에서 관리하므로 별도 구현하지 마.\n5. div, section, article, header, footer, p, span, h1~h3, strong, em, b, i, ul, ol, li, br, hr 및 복사용 button을 사용해 줘. CSS 선택자는 class 위주로 작성해. 속성은 class, style, data-slot, data-copy만 보존돼. JavaScript, 이벤트 속성, 외부 이미지, 외부 프레임은 사용하지 마.\n6. 외부 글꼴은 \u003cstyle> 시작 부분의 @import로 Google Fonts 또는 jsDelivr의 Galmuri(2.39.2), Fontsource(@fontsource 및 @fontsource-variable), Pretendard(1.3.9) 글꼴을 사용해 줘. @font-face도 허용된 글꼴 주소만 사용해. 글꼴 로딩 실패에 대비해 대체 글꼴을 지정해 줘. Google Fonts의 Silkscreen, Satisfy, Dancing Script, Noto Sans KR도 사용 가능해. 다른 CDN 및 외부 리소스는 제한돼.\n7. 배경은 기본적으로 투명하게, 너비는 100% 이내로, 모바일과 PC 모두에서 잘 보이게 제작해 줘. 이미지와 카드 사이에 여백을 두고, 긴 프롬프트와 줄바꿈이 잘 표시되게 해 줘. 고정 높이나 가로 스크롤은 피하고, 이미지 높이는 비율에 맞게 자동 조정해 줘.\n\n8. 열기·닫기 버튼도 꾸미려면 HTML에 비어 있는 button 요소 하나를 추가하고 data-wardrobe-toggle 속성을 지정해 줘. style 속성에는 글자색, 배경색 또는 linear-gradient, 테두리(최대 3px), 모서리 반경, 작은 그림자, 글자 굵기, 글꼴(font-family), 글자 크기(font-size), 줄높이(line-height), 안쪽 여백(padding)을 직접 지정할 수 있어. 필요하면 data-wardrobe-prefix 속성으로 버튼 왼쪽에 붙는 작은 아이콘이나 짧은 텍스트(예: 💗)도 넣어 줘. 이 요소는 옷장 내부에는 표시되지 않고 바깥의 실제 여닫기 버튼에 디자인만 적용돼. 버튼 문구와 ＋/−, 클릭 동작은 곰카이브가 관리해. 이 속성을 생략하면 기본 알약 버튼을 그대로 사용해. 버튼 글꼴은 기본 제공 글꼴 및 Silkscreen, Satisfy, Dancing Script, Noto Sans KR, Galmuri, Pretendard를 사용할 수 있어. 이 버튼에는 외부 이미지·스크립트·크기/위치 지정은 넣지 마. 커스텀 본문에는 기존 외부 글꼴 규칙을 그대로 사용해.\n\n원하는 디자인: [여기에 원하는 색감, 분위기, 레이아웃 등을 작성]\n";
+function downloadWardrobeGuide(){
+ const url=URL.createObjectURL(new Blob(['\ufeff',wardrobeCustomGuide],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='bear-wardrobe-guide.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetWardrobeViewer(){
+ const section=document.getElementById('wardrobeSection'),content=document.getElementById('wardrobeContent'),toggle=document.getElementById('wardrobeToggle');
+ section.hidden=true;content.hidden=true;content.replaceChildren();toggle.removeAttribute('style');toggle.classList.remove('custom-skin');delete toggle.dataset.prefix;toggle.onclick=null;toggle.setAttribute('aria-expanded','false');document.getElementById('wardrobeToggleLabel').textContent='페어 옷장';
+}
+// Optional custom disclosure skin: only bounded visual CSS declarations; no custom DOM, URL or script in the parent.
+const wardrobeToggleSkinProps=['color','background-color','background-image','border-top-color','border-right-color','border-bottom-color','border-left-color','border-top-style','border-right-style','border-bottom-style','border-left-style','border-top-width','border-right-width','border-bottom-width','border-left-width','border-top-left-radius','border-top-right-radius','border-bottom-right-radius','border-bottom-left-radius','box-shadow','text-shadow','font-weight','font-style','letter-spacing','font-family','font-size','line-height','padding-top','padding-right','padding-bottom','padding-left'];
+function ensureWardrobeToggleFonts(){
+ if(document.getElementById('wardrobe-toggle-fonts'))return;
+ const link1=document.createElement('link');link1.id='wardrobe-toggle-fonts';link1.rel='stylesheet';link1.href='https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Satisfy&family=Silkscreen:wght@400;700&display=swap';document.head.append(link1);
+ const link2=document.createElement('link');link2.rel='stylesheet';link2.href='https://cdn.jsdelivr.net/npm/galmuri@2.39.2/dist/galmuri.css';document.head.append(link2);
+ const link3=document.createElement('link');link3.rel='stylesheet';link3.href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css';document.head.append(link3);
+}
+function wardrobeToggleSkin(design,button){
+ button.removeAttribute('style');button.classList.remove('custom-skin');delete button.dataset.prefix;
+ if(design.template!=='custom'||!design.customHtml)return false;
+ const t=document.createElement('template');t.innerHTML=design.customHtml;
+ const marker=t.content.querySelector('button[data-wardrobe-toggle],div[data-wardrobe-toggle],span[data-wardrobe-toggle]');if(!marker)return false;
+ const prefix=(marker.getAttribute('data-wardrobe-prefix')||'').trim();if(prefix&&prefix.length<=8)button.dataset.prefix=prefix;
+ const style=marker.style;let applied=false;
+ for(const prop of wardrobeToggleSkinProps){
+  const value=style.getPropertyValue(prop).trim();if(!value||value.length>240)continue;
+  if(prop==='font-family'){if(!/^["' a-z0-9,-]+$/i.test(value))continue; if(/(?:url|var|attr|env)/i.test(value))continue; button.style.setProperty(prop,value);applied=true;continue;}
+  if(!/^["'\-a-z0-9#.,%() +/]+$/i.test(value))continue;
+  // No URL, CSS variables, custom functions, system references, or viewport-dependent sizing.
+  const fns=[...value.matchAll(/([a-z][a-z0-9-]*)\s*\(/gi)].map(m=>m[1].toLowerCase());
+  if(fns.some(f=>!['rgb','rgba','hsl','hsla','linear-gradient'].includes(f)))continue;
+  if(/(?:url|image-set|var|attr|env|revert|inherit|initial|unset|currentcolor)/i.test(value))continue;
+  if(/(?:radius|width|spacing|size)$/.test(prop)||/^padding-/.test(prop)||prop==='line-height'){
+   if(prop.endsWith('width')&&(!/^\d+(?:\.\d+)?px$|^0$/.test(value)||parseFloat(value)>3))continue;
+   if(prop==='letter-spacing'&&(!value.endsWith('px')&&value!=='0'||parseFloat(value)>2))continue;
+   if(prop.endsWith('radius')&&!(/^(?:0|(?:\d+(?:\.\d+)?|\.\d+)px|50%|100%)$/.test(value)))continue;
+   if(prop.endsWith('radius')&&value.endsWith('px')&&parseFloat(value)>999)continue;
+   if(/^padding-/.test(prop)&&(!/^\d+(?:\.\d+)?px$|^0$/.test(value)||parseFloat(value)>24))continue;
+   if(prop==='font-size'&&(!/^\d+(?:\.\d+)?px$/.test(value)||parseFloat(value)<10||parseFloat(value)>18))continue;
+   if(prop==='line-height'&&!((/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)&&parseFloat(value)>=1&&parseFloat(value)<=2) || (/^\d+(?:\.\d+)?px$/.test(value)&&parseFloat(value)>=10&&parseFloat(value)<=28)))continue;
+  }
+  if((prop==='box-shadow'||prop==='text-shadow')&&[...value.matchAll(/(-?\d+(?:\.\d+)?)px/g)].some(m=>Math.abs(Number(m[1]))>12))continue;
+  button.style.setProperty(prop,value);applied=true;
+ }
+ if(applied){ensureWardrobeToggleFonts();button.classList.add('custom-skin');}
+ return applied;
+}
+const wardrobeFrameCopies=new WeakMap();
 function wardrobeTemplateFrame(design,slide){
  const iframe=document.createElement('iframe');iframe.setAttribute('sandbox','allow-scripts');iframe.referrerPolicy='no-referrer';iframe.title='옷장 디자인';iframe.style.cssText='width:100%;height:440px;border:0;background:transparent;display:block';
- const doc=document.implementation.createHTMLDocument('');const meta=doc.createElement('meta');meta.httpEquiv='Content-Security-Policy';const nonce=crypto.randomUUID().replace(/-/g,'');meta.content="default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";doc.head.prepend(meta);
+ const doc=document.implementation.createHTMLDocument('');const meta=doc.createElement('meta');meta.httpEquiv='Content-Security-Policy';const nonce=crypto.randomUUID().replace(/-/g,'');const fontCss="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/galmuri@2.39.2/dist/galmuri.css https://cdn.jsdelivr.net/npm/@fontsource/ https://cdn.jsdelivr.net/npm/@fontsource-variable/";
+ const fontFiles="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/ https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff/ https://fonts.gstatic.com/s/ https://cdn.jsdelivr.net/npm/galmuri@2.39.2/ https://cdn.jsdelivr.net/npm/@fontsource/ https://cdn.jsdelivr.net/npm/@fontsource-variable/";
+ meta.content="default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'unsafe-inline' "+fontCss+"; font-src "+fontFiles+"; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";doc.head.prepend(meta);
+ const referrer=doc.createElement('meta');referrer.name='referrer';referrer.content='no-referrer';doc.head.prepend(referrer);
  const parsed=document.createElement('template');parsed.innerHTML=design.customHtml;
  const allowed=new Set(['DIV','SECTION','ARTICLE','HEADER','FOOTER','P','SPAN','H1','H2','H3','STRONG','EM','B','I','UL','OL','LI','BR','HR']);
- const slots=new Set(['left_name','right_name','left_prompt','right_prompt']),seen=new Set();let hasImage=false;
+ const slots=new Set(['left_name','right_name','left_prompt','right_prompt']),seen=new Set(),copies=new Set();let hasImage=false;
  const root=doc.createElement('div');root.className='tgx';doc.body.append(root);
  const style=doc.createElement('style');style.textContent='body{margin:0;overflow-wrap:anywhere} [data-slot]{white-space:pre-wrap}';doc.head.append(style);
- function clean(n,parent){if(n.nodeType===3){parent.append(doc.createTextNode(n.textContent));return;}if(n.nodeType!==1||!allowed.has(n.tagName))return;const x=doc.createElement(n.tagName);for(const a of ['class','style'])if(n.hasAttribute(a))x.setAttribute(a,n.getAttribute(a));parent.append(x);const slot=n.getAttribute('data-slot');if(slot==='image'){hasImage=true;const im=doc.createElement('img');im.alt='옷장 이미지';im.draggable=false;im.style.cssText='display:block;max-width:100%;height:auto;margin:auto';if(slide.imageData)im.src=slide.imageData;else x.textContent='이미지 없음';if(slide.imageData)x.append(im);return;}if(slots.has(slot)){seen.add(slot);x.setAttribute('data-slot',slot);x.textContent=slide[slot]||'';return;}for(const c of n.childNodes)clean(c,x);}
+ function clean(n,parent){
+  if(n.nodeType===3){parent.append(doc.createTextNode(n.textContent));return;}if(n.nodeType!==1)return;
+  if(n.hasAttribute('data-wardrobe-toggle'))return;
+  if(n.tagName==='STYLE'){const css=doc.createElement('style');css.textContent=n.textContent.replace(/<\/style/gi,'<\\/style');doc.head.append(css);return;}
+  const copy=n.getAttribute('data-copy');const isCopy=n.tagName==='BUTTON'&&['left_prompt','right_prompt'].includes(copy);
+  if(!allowed.has(n.tagName)&&!isCopy)return;
+  const x=doc.createElement(n.tagName);for(const a of ['class','style'])if(n.hasAttribute(a))x.setAttribute(a,n.getAttribute(a));parent.append(x);
+  if(isCopy){copies.add(copy);x.type='button';x.dataset.copy=copy;x.textContent=design.copyLabel||'복사';return;}
+  const slot=n.getAttribute('data-slot');if(slot==='image'){hasImage=true;const im=doc.createElement('img');im.alt='옷장 이미지';im.draggable=false;im.style.cssText='display:block;max-width:100%;height:auto;margin:auto';if(slide.imageData){im.src=slide.imageData;x.append(im);}else x.textContent=slide.imageLabel||'이미지 없음';return;}
+  if(slots.has(slot)){seen.add(slot);x.setAttribute('data-slot',slot);x.textContent=slide[slot]||'';return;}for(const c of n.childNodes)clean(c,x);
+ }
  for(const n of parsed.content.childNodes)clean(n,root);
  if(seen.size!==slots.size)throw Error('커스텀 HTML에 이름과 프롬프트 슬롯 4개가 필요합니다.');
- const script=doc.createElement('script');script.setAttribute('nonce',nonce);script.textContent=`const report=()=>parent.postMessage({type:'bear-wardrobe-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');new ResizeObserver(report).observe(document.body);addEventListener('load',report);addEventListener('contextmenu',e=>e.preventDefault());addEventListener('dragstart',e=>e.preventDefault());report();`;doc.body.append(script);
- iframe.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;iframe.dataset.hasImage=String(hasImage);return iframe;
+ const script=doc.createElement('script');script.setAttribute('nonce',nonce);script.textContent=`const report=()=>parent.postMessage({type:'bear-wardrobe-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');new ResizeObserver(report).observe(document.body);addEventListener('load',report);addEventListener('contextmenu',e=>e.preventDefault());addEventListener('dragstart',e=>e.preventDefault());document.addEventListener('click',e=>{const b=e.target.closest('button[data-copy]');if(b)parent.postMessage({type:'bear-wardrobe-copy',slot:b.dataset.copy},'*');});report();`;doc.body.append(script);
+ iframe.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;iframe.dataset.hasImage=String(hasImage);iframe.dataset.copySlots=[...copies].join(',');wardrobeFrameCopies.set(iframe,{left_prompt:slide.left_prompt||'',right_prompt:slide.right_prompt||''});return iframe;
 }
 
 window.addEventListener('message',event=>{
- if(event.origin!=='null'||event.data?.type!=='bear-wardrobe-height'||!Number.isFinite(event.data.height))return;
+ if(event.origin!=='null')return;
+ if(event.data?.type==='bear-wardrobe-copy'){const slot=event.data.slot;if(!['left_prompt','right_prompt'].includes(slot))return;for(const frame of document.querySelectorAll('iframe[title="옷장 디자인"]')){if(frame.contentWindow===event.source&&wardrobeFrameCopies.has(frame)&&frame.dataset.copySlots.split(',').includes(slot)){copyText(wardrobeFrameCopies.get(frame)[slot]);break;}}return;}
+ if(event.data?.type!=='bear-wardrobe-height'||!Number.isFinite(event.data.height))return;
  for(const frame of document.querySelectorAll('iframe[title="옷장 디자인"]')){
   if(frame.contentWindow===event.source){frame.style.height=Math.max(40,Math.min(20000,Math.ceil(event.data.height)+2))+'px';break;}
  }
@@ -3941,7 +4047,8 @@ async function loadWardrobePreview(postId){
   const token = ++wardrobeRequest;
   const section = document.getElementById('wardrobeSection');
   const content = document.getElementById('wardrobeContent');
-  section.ontoggle=null; section.hidden = true; section.open = false; content.replaceChildren();
+  resetWardrobeViewer();
+  const toggle=document.getElementById('wardrobeToggle'),toggleLabel=document.getElementById('wardrobeToggleLabel');
   if(!currentSite?.ownerId) return;
   const parentPost=db.images.find(e=>String(e.id)===String(postId));
   if(!parentPost)return;
@@ -3967,7 +4074,7 @@ async function loadWardrobePreview(postId){
     const make=(tag,cls,text)=>{const el=document.createElement(tag); if(cls)el.className=cls; if(text!==undefined)el.textContent=text; return el;};
     const root=make('div','tgx'), gallery=make('div','tgx-gallery'), stage=make('div','tgx-stage'), frame=make('div','tgx-img-box'), foot=make('div','tgx-foot'), dots=make('div','tgx-dots'), counter=make('span'), cards=make('div','tgx-set active');
     const button=(cls,text,fn)=>{const b=make('button',cls,text); b.type='button'; b.onclick=fn; return b;};
-    const design=applyWardrobeDesign(root,w.design); const summary=section.querySelector('summary'); const updateLabel=()=>{summary.textContent=(design.icon==='none'?'':design.icon+' ')+(section.open?design.closeLabel:design.openLabel);};section.ontoggle=updateLabel;updateLabel();
+    const design=applyWardrobeDesign(root,w.design); wardrobeToggleSkin(design,toggle); const updateLabel=()=>{const prefix=(toggle.dataset.prefix||'').trim(); toggleLabel.textContent=((prefix?prefix+' ':'')+(design.icon==='none'?'':design.icon+' ')+(content.hidden?design.openLabel:design.closeLabel)).trim();};updateLabel();
     let index=0, renderToken=0, transition=null;
     const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function animateSlide(el,direction){if(!direction||reducedMotion()||!el.animate)return;return el.animate([{opacity:.35,transform:`translateX(${direction*12}px)`},{opacity:1,transform:"translateX(0)"}],{duration:220,easing:"ease-out"});}
@@ -3982,14 +4089,29 @@ async function loadWardrobePreview(postId){
       transition?.cancel(); transition=animateSlide(cards,direction);
       counter.textContent=`${index+1} / ${slides.length}${slide.is_public?'':' · 비공개'}`;
       dotButtons.forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-current',i===index?'true':'false');});
-      frame.hidden=false;let customFrame=null;cards.replaceChildren(card(slide.left_name,slide.left_prompt),card(slide.right_name,slide.right_prompt)); if(design.template==='custom'&&design.customHtml.trim()){try{const f=wardrobeTemplateFrame(design,slide);customFrame=f;f.style.gridColumn='1 / -1';const actions=make('div');actions.style.gridColumn='1 / -1';actions.append(button('tgx-copy','왼쪽 '+design.copyLabel,()=>copyText(slide.left_prompt||'')),button('tgx-copy','오른쪽 '+design.copyLabel,()=>copyText(slide.right_prompt||'')));cards.replaceChildren(f,actions);}catch(e){console.warn('Custom template fallback',e);}}
+      function layoutCustom(embedded){
+        gallery.classList.toggle('tgx-custom-nav',embedded);stage.hidden=embedded;
+        const singleCustom=embedded&&slides.length===1;gallery.hidden=singleCustom&&slide.is_public;dots.hidden=singleCustom;gallery.classList.toggle('tgx-single-status',singleCustom);
+        if(singleCustom&&!slide.is_public)counter.textContent='비공개';
+        if(embedded){foot.prepend(prev);foot.append(next);root.append(gallery);}
+        else{stage.append(prev,next);root.insertBefore(gallery,cards);}
+      }
+      layoutCustom(false);frame.hidden=false;let customFrame=null;
+      cards.replaceChildren(card(slide.left_name,slide.left_prompt),card(slide.right_name,slide.right_prompt));
+      if(design.template==='custom'&&design.customHtml.trim()){try{
+        const f=wardrobeTemplateFrame(design,slide);customFrame=f;f.style.gridColumn='1 / -1';
+        const actions=make('div','tgx-custom-actions');actions.style.gridColumn='1 / -1';
+        for(const [slot,label] of [['left_prompt','왼쪽 '],['right_prompt','오른쪽 ']])if(!f.dataset.copySlots.split(',').includes(slot))actions.append(button('tgx-copy',label+design.copyLabel,()=>copyText(slide[slot]||'')));
+        cards.replaceChildren(f);if(actions.childElementCount)cards.append(actions);
+        layoutCustom(f.dataset.hasImage==='true');
+      }catch(e){console.warn('Custom template fallback',e);}}
       frame.replaceChildren();frame.classList.add('empty');frame.dataset.label='이미지 없음';
       if(lockedVisitor?!slide.has_image:!slide.image_path)return; frame.dataset.label='불러오는 중';
       let data,error;try{if(lockedVisitor){const result=await sb.rpc('bear_read_locked_wardrobe_image',{...proof,p_slide:slide.id});error=result.error;if(typeof result.data==='string'&&result.data.startsWith('/9j/'))data={signedUrl:'data:image/jpeg;base64,'+result.data};}else{({data,error}=await sb.storage.from('wardrobe-images').createSignedUrl(slide.image_path,60));}}catch(e){error=e;}
       if(!valid()||r!==renderToken)return;
-      if(error||!data?.signedUrl){frame.dataset.label=lockedVisitor?'이미지 없음 또는 소유자 동기화 필요':'이미지를 불러올 수 없음';return;}
+      if(error||!data?.signedUrl){layoutCustom(false);frame.dataset.label=lockedVisitor?'이미지 없음 또는 소유자 동기화 필요':'이미지를 불러올 수 없음';return;}
       if(customFrame?.dataset.hasImage==='true'){try{const response=await fetch(data.signedUrl,{credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Image fetch failed');const blob=await response.blob();if(blob.type!=='image/jpeg'||blob.size>10000000)throw Error('Invalid image');const imageData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});if(!valid()||r!==renderToken)return;const replacement=wardrobeTemplateFrame(design,{...slide,imageData});replacement.style.gridColumn='1 / -1';customFrame.replaceWith(replacement);frame.hidden=true;animateSlide(replacement,direction);return;}catch(e){if(!valid()||r!==renderToken)return;console.warn('Custom image fallback',e);}}
-      const im=make('img');im.alt='옷장 이미지';im.draggable=false;im.decoding='async';im.referrerPolicy='no-referrer';im.onload=()=>{if(valid()&&r===renderToken){frame.classList.remove('empty');animateSlide(im,direction);}};im.onerror=()=>{if(valid()&&r===renderToken)frame.dataset.label='이미지를 불러올 수 없음';};frame.append(im);im.src=data.signedUrl;
+      layoutCustom(false);const im=make('img');im.alt='옷장 이미지';im.draggable=false;im.decoding='async';im.referrerPolicy='no-referrer';im.onload=()=>{if(valid()&&r===renderToken){frame.classList.remove('empty');animateSlide(im,direction);}};im.onerror=()=>{if(valid()&&r===renderToken)frame.dataset.label='이미지를 불러올 수 없음';};frame.append(im);im.src=data.signedUrl;
     }
     let touchStart=null;stage.style.touchAction='pan-y';
     gallery.tabIndex=0;gallery.setAttribute('aria-label','페어 옷장 갤러리');counter.setAttribute('aria-live','polite');
@@ -3998,8 +4120,8 @@ async function loadWardrobePreview(postId){
     gallery.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
     gallery.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart[0],dy=t.clientY-touchStart[1];touchStart=null;if(slides.length>1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)void show(index+(dx<0?1:-1));},{passive:true});
     root.addEventListener('contextmenu',e=>e.preventDefault());
-    section.hidden=false; let started=false; section.ontoggle=()=>{updateLabel();if(section.open&&!started&&valid()){started=true;void show(0);}};
-  } catch(e){if(valid()){console.warn('Wardrobe preview unavailable',e);if(lockedVisitor){section.querySelector('summary').textContent='페어 옷장';content.textContent='옷장 정보를 불러오지 못했어요. 게시글을 다시 열어주세요.';section.hidden=false;}}}
+    section.hidden=false; let started=false; toggle.onclick=()=>{if(!valid())return;content.hidden=!content.hidden;toggle.setAttribute('aria-expanded',String(!content.hidden));updateLabel();if(!content.hidden&&!started){started=true;void show(0);}};
+  } catch(e){if(valid()){console.warn('Wardrobe preview unavailable',e);if(lockedVisitor){toggleLabel.textContent='페어 옷장';content.textContent='옷장 정보를 불러오지 못했어요. 게시글을 다시 열어주세요.';section.hidden=false;toggle.onclick=()=>{if(!valid())return;content.hidden=!content.hidden;toggle.setAttribute('aria-expanded',String(!content.hidden));};}}}
 }
 
 async function ensureWardrobeImageCopy(owner,path,blob=null){
@@ -4038,8 +4160,13 @@ async function openWardrobeEditor(postId){
  let savedPaths=new Set(rows.map(r=>r.image_path).filter(Boolean));
  let design=normalizeWardrobeDesign(w?.design);
  const settingsPanel=el('details');settingsPanel.className='we-settings';settingsPanel.append(el('summary','디자인 설정'));const settings=el('div');settings.className='we-inner';settingsPanel.append(settings);const fields=el('div'),preview=el('div');fields.className='we-design-grid';preview.className='tgx';const pg=el('div','갤러리 미리보기');pg.className='tgx-gallery';const pc=el('div');pc.className='tgx-card';const pn=el('div','캐릭터 이름');pn.className='tgx-name';const pb=el('button');pb.type='button';pb.className='tgx-copy';pb.disabled=true;const pt=el('div','프롬프트 미리보기');pt.className='tgx-text';pc.append(pn,pb,pt);preview.append(pg,pc);const previewLabel=el('div','미리보기');previewLabel.className='we-preview-label';settings.append(fields,previewLabel,preview);
- const templatePicker=el('select'), customInput=el('textarea'), customPreview=el('div');for(const [v,t] of [['glass','기본 글라스'],['custom','커스텀 HTML']]){const o=el('option',t);o.value=v;templatePicker.append(o);}customInput.maxLength=40000;customInput.placeholder='HTML 구조와 인라인 스타일 (data-slot: left_name, left_prompt, right_name, right_prompt 필수; image 선택)';const upload=el('input');upload.type='file';upload.accept='.html,.htm,text/html';upload.onchange=async()=>{const f=upload.files[0];if(!f)return;try{const text=await f.text();if(text.length>40000)throw Error('HTML은 40,000자 이하로 등록해 주세요.');customInput.value=text;customInput.oninput();}catch(e){alert(e.message);}};templatePicker.onchange=()=>{design.template=templatePicker.value;refreshDesign();};customInput.oninput=()=>{design.customHtml=customInput.value;refreshDesign();};const templateField=el('label','템플릿');templateField.className='we-field';templateField.append(templatePicker);settings.prepend(templateField,customInput,upload,customPreview);function refreshDesign(){templatePicker.value=design.template||'glass';customInput.value=design.customHtml||'';customInput.hidden=upload.hidden=customPreview.hidden=templatePicker.value!=='custom';preview.hidden=previewLabel.hidden=templatePicker.value==='custom';for(const label of fields.querySelectorAll('[data-glass-font]'))label.hidden=templatePicker.value==='custom';customPreview.replaceChildren();if(templatePicker.value!=='glass'){try{customPreview.append(wardrobeTemplateFrame(design,{left_name:'캐릭터 A',right_name:'캐릭터 B',left_prompt:'프롬프트 미리보기',right_prompt:'프롬프트 미리보기'}));}catch(e){customPreview.textContent=e.message;}}applyWardrobeDesign(preview,design);pb.textContent=design.copyLabel;pg.textContent=(design.icon==='none'?'':design.icon+' ')+design.openLabel;}
- function renderDesignFields(){fields.replaceChildren();const groups={};for(const [name,title] of [['appearance','색상 · 투명도'],['shape','버튼 · 모서리'],['text','문구 · 글꼴']]){const group=el('div');group.className='we-design-group';group.append(el('strong',title));fields.append(group);groups[name]=group;}for(const [key,label,type] of [['ink','글자 색상','color'],['glass','배경 색상','color'],['opacity','갤러리 불투명도 (%)','range'],['cardOpacity','카드 불투명도 (%)','range'],['border','테두리 색상','color'],['borderOpacity','테두리 불투명도 (%)','range'],['button','버튼 배경색','color'],['buttonOpacity','버튼 불투명도 (%)','range'],['buttonInk','버튼 글자색','color'],['radius','모서리 반경','range'],['openLabel','열기 문구','text'],['closeLabel','닫기 문구','text'],['copyLabel','복사 문구','text'],['icon','아이콘','select'],['font','글꼴','select']]){const l=el('label'),input=el(type==='select'?'select':'input');l.className='we-field';l.append(el('span',label));if(key==='font')l.dataset.glassFont='';if(type==='select'){for(const v of key==='font'?Object.keys(wardrobeFonts):['none','♡','✦','◇','☁']){const o=el('option',key==='font'?wardrobeFonts[v][0]:v==='none'?'없음':v);o.value=v;input.append(o);}}else{input.type=type;if(type==='range'){input.min=0;input.max=key==='radius'?48:100;}if(type==='text')input.maxLength=60;}input.value=design[key];const value=el('span',type==='range'?String(design[key]):'');input.oninput=()=>{design[key]=type==='range'?Number(input.value):input.value;if(type==='range')value.textContent=input.value;refreshDesign();};l.append(input,value);groups[['ink','glass','opacity','cardOpacity','border','borderOpacity'].includes(key)?'appearance':['button','buttonOpacity','buttonInk','radius'].includes(key)?'shape':'text'].append(l);}refreshDesign();}
+ const templatePicker=el('select'), customInput=el('textarea'), customPreview=el('div');for(const [v,t] of [['glass','기본 글라스'],['custom','커스텀 HTML']]){const o=el('option',t);o.value=v;templatePicker.append(o);}customInput.maxLength=40000;customInput.placeholder='HTML/CSS 구조 (data-slot: left_name, left_prompt, right_name, right_prompt 필수; image 선택)';const upload=el('input');upload.type='file';upload.accept='.html,.htm,text/html';let uploadGeneration=0;
+ upload.onchange=async()=>{const f=upload.files[0];if(!f)return;const token=++uploadGeneration;const previousDesign=design;const previousTemplate=design.template;const previousHtml=design.customHtml;try{const text=await f.text();if(!valid()||token!==uploadGeneration||busy||design!==previousDesign||design.template!==previousTemplate||design.customHtml!==previousHtml)return;if(text.length>40000)throw Error('HTML은 40,000자 이하로 등록해 주세요.');const candidate={...design,template:'custom',customHtml:text};wardrobeTemplateFrame(candidate,{});design=candidate;refreshDesign();status.textContent=`커스텀 디자인 적용 준비 완료 · 기존 슬라이드 ${rows.length}개 유지 · 옷장 저장 시 반영`; }catch(e){if(valid()&&token===uploadGeneration)status.textContent='등록 실패 · 기존 디자인과 슬라이드 유지: '+e.message;}finally{if(token===uploadGeneration)upload.value='';}};templatePicker.onchange=()=>{design.template=templatePicker.value;refreshDesign();};customInput.oninput=()=>{design.customHtml=customInput.value;refreshDesign();};const templateField=el('label','템플릿');templateField.className='we-field';templateField.append(templatePicker);const customHelp=el('p','HTML 파일을 등록하면 기존 이미지·이름·프롬프트·슬라이드 순서와 공개 설정은 그대로 유지되고 디자인만 바뀝니다. 기본 글라스로 다시 변경해도 슬라이드는 유지됩니다.');customHelp.className='we-custom-help';const sourcePanel=el('details');sourcePanel.append(el('summary','HTML 소스 직접 편집'),customInput);const guidePanel=el('div');guidePanel.className='we-custom-guide';const guideHeading=el('strong','나만의 옷장 디자인 만들기');const guideInfo=el('p','ChatGPT·Claude 등에 제작 가이드를 전달하고 원하는 디자인을 설명해 보세요. 기본 HTML 파일 없이도 만들 수 있어요.');const guideCopy=el('button','AI용 제작 가이드 복사');guideCopy.type='button';guideCopy.className='btn btn-ghost we-btn';guideCopy.onclick=()=>copyText(wardrobeCustomGuide);const guideDownload=el('button','가이드 TXT 받기');guideDownload.type='button';guideDownload.className='btn btn-ghost we-btn';guideDownload.onclick=downloadWardrobeGuide;const guideActions=el('div');guideActions.className='we-guide-actions';guideActions.append(guideCopy,guideDownload);guidePanel.append(guideHeading,guideInfo,guideActions);const uploadField=el('label','커스텀 HTML 파일 등록 · 디자인만 변경');uploadField.className='we-field';uploadField.append(upload);
+ const previewControls=el('div');previewControls.className='we-field';const previewPick=el('select');previewPick.setAttribute('aria-label','미리볼 슬라이드 선택');const previewCaption=el('span','실제 슬라이드 미리보기');const previewStatus=el('p');previewStatus.className='we-hint';previewControls.append(previewCaption,previewPick,previewStatus);let previewIndex=0,previewGeneration=0,previewImageKey=null,previewImagePromise=null;
+ previewPick.onchange=()=>{previewIndex=Number(previewPick.value)||0;refreshDesign();};
+ function previewImage(row){const key=row.file||row.image_path;if(!key)return Promise.resolve('');if(key===previewImageKey&&previewImagePromise)return previewImagePromise;previewImageKey=key;previewImagePromise=(async()=>{let blob=row.file;if(!blob){const result=await sb.storage.from('wardrobe-images').download(row.image_path);if(result.error)throw result.error;blob=result.data;}if(!blob||!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(blob.type)||blob.size>10000000)throw Error('미리보기 이미지 형식 또는 크기 제한');return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});})();return previewImagePromise;}
+ settings.prepend(templateField,guidePanel,customHelp,uploadField,sourcePanel,previewControls,customPreview);function refreshDesign(){templatePicker.value=design.template||'glass';customInput.value=design.customHtml||'';guidePanel.hidden=sourcePanel.hidden=previewControls.hidden=customPreview.hidden=templatePicker.value!=='custom';preview.hidden=previewLabel.hidden=templatePicker.value==='custom';for(const label of fields.querySelectorAll('[data-glass-font]'))label.hidden=templatePicker.value==='custom';for(const group of fields.querySelectorAll('[data-glass-only]'))group.hidden=templatePicker.value==='custom';const previewToken=++previewGeneration;customPreview.replaceChildren();previewStatus.textContent='';if(templatePicker.value!=='glass'){try{previewIndex=Math.max(0,Math.min(previewIndex,rows.length-1));previewPick.replaceChildren();(rows.length?rows:[{}]).forEach((r,i)=>{const o=el('option',rows.length?`슬라이드 ${i+1} · ${r.is_public?'공개':'비공개'}`:'등록된 슬라이드 없음');o.value=String(i);previewPick.append(o);});previewPick.value=String(previewIndex);previewPick.disabled=!rows.length;const skinPreview=el('button',design.openLabel+' ＋');skinPreview.type='button';skinPreview.disabled=true;skinPreview.className='btn btn-ghost we-btn';skinPreview.style.borderRadius='999px';wardrobeToggleSkin(design,skinPreview);const prefix=(skinPreview.dataset.prefix||'').trim();skinPreview.textContent=((prefix?prefix+' ':'')+(design.icon==='none'?'':design.icon+' ')+design.openLabel+' ＋').trim();customPreview.append(skinPreview);const row=rows[previewIndex];const sample=row?{...row}:{left_name:'캐릭터 A',right_name:'캐릭터 B',left_prompt:'프롬프트 미리보기',right_prompt:'프롬프트 미리보기'};const snapshot={...design};const f=wardrobeTemplateFrame(snapshot,sample);customPreview.append(f);if(row&&(row.file||row.image_path)){previewStatus.textContent='이미지 불러오는 중…';previewImage(row).then(imageData=>{if(!valid()||previewToken!==previewGeneration||!f.isConnected)return;const next=wardrobeTemplateFrame(snapshot,{...sample,imageData});if(next.dataset.hasImage==='true'){f.replaceWith(next);}else{const img=el('img');img.alt='기존 슬라이드 이미지';img.src=imageData;img.style.cssText='display:block;max-width:100%;height:auto;margin:auto';f.before(img);}previewStatus.textContent='기존 슬라이드 데이터 연동됨';}).catch(()=>{if(valid()&&previewToken===previewGeneration){previewImageKey=null;previewImagePromise=null;previewStatus.textContent='이미지 미리보기를 불러오지 못했습니다. 기존 이미지는 유지됩니다.';}});}else{previewStatus.textContent=row?'기존 슬라이드 데이터 연동됨':'예시 데이터로 표시 중';}}catch(e){customPreview.textContent=e.message;}}applyWardrobeDesign(preview,design);pb.textContent=design.copyLabel;pg.textContent=(design.icon==='none'?'':design.icon+' ')+design.openLabel;}
+ function renderDesignFields(){fields.replaceChildren();const groups={};for(const [name,title] of [['appearance','색상 · 투명도'],['shape','버튼 · 모서리'],['text','문구 · 글꼴']]){const group=el('div');group.className='we-design-group';if(name!=='text')group.dataset.glassOnly='';group.append(el('strong',title));fields.append(group);groups[name]=group;}for(const [key,label,type] of [['ink','글자 색상','color'],['glass','배경 색상','color'],['opacity','갤러리 불투명도 (%)','range'],['cardOpacity','카드 불투명도 (%)','range'],['border','테두리 색상','color'],['borderOpacity','테두리 불투명도 (%)','range'],['button','버튼 배경색','color'],['buttonOpacity','버튼 불투명도 (%)','range'],['buttonInk','버튼 글자색','color'],['radius','모서리 반경','range'],['openLabel','열기 문구','text'],['closeLabel','닫기 문구','text'],['copyLabel','복사 문구','text'],['icon','아이콘','select'],['font','글꼴','select']]){const l=el('label'),input=el(type==='select'?'select':'input');l.className='we-field';l.append(el('span',label));if(key==='font')l.dataset.glassFont='';if(type==='select'){for(const v of key==='font'?Object.keys(wardrobeFonts):['none','♡','✦','◇','☁']){const o=el('option',key==='font'?wardrobeFonts[v][0]:v==='none'?'없음':v);o.value=v;input.append(o);}}else{input.type=type;if(type==='range'){input.min=0;input.max=key==='radius'?48:100;}if(type==='text')input.maxLength=60;}input.value=design[key];const value=el('span',type==='range'?String(design[key]):'');input.oninput=()=>{design[key]=type==='range'?Number(input.value):input.value;if(type==='range')value.textContent=input.value;refreshDesign();};l.append(input,value);groups[['ink','glass','opacity','cardOpacity','border','borderOpacity'].includes(key)?'appearance':['button','buttonOpacity','buttonInk','radius'].includes(key)?'shape':'text'].append(l);}refreshDesign();}
  renderDesignFields();const reset=el('button','기본 디자인 복원');reset.type='button';reset.onclick=()=>{design={...wardrobeDefaults};renderDesignFields();};reset.className='btn btn-ghost we-btn';settings.append(reset);
  const presetsPanel=el('details');presetsPanel.className='we-presets';presetsPanel.append(el('summary','디자인 프리셋 보관함'));const presets=el('div');presets.className='we-inner';presetsPanel.append(presets);const picker=el('select'),presetName=el('input'),presetStatus=el('p');presetName.placeholder='프리셋 이름';presetName.maxLength=120;let presetRows=[],presetBusy=false;
  const presetButton=(label,action)=>{const b=el('button',label);b.type='button';b.className='btn btn-ghost we-btn';b.onclick=async()=>{if(presetBusy||!valid())return;presetBusy=true;presets.inert=true;try{await action();}catch(e){presetStatus.textContent='실패: '+(e.message||String(e));}finally{presetBusy=false;presets.inert=false;}};return b;};
@@ -4052,9 +4179,9 @@ async function openWardrobeEditor(postId){
  function render(){list.replaceChildren();document.getElementById('wardrobeEditCount').textContent=`슬라이드 ${rows.length}개`;if(!rows.length){const empty=el('div','아직 등록된 슬라이드가 없어요. 아래 버튼으로 첫 번째 옷장을 추가해 주세요.');empty.className='we-empty';list.append(empty);}rows.forEach((r,i)=>{
  const box=el('div');box.className='we-card';const header=el('div');header.className='we-header';const badge=el('span');badge.className='we-badge';const updateBadge=()=>{badge.textContent=r.is_public?'공개':'비공개';badge.dataset.public=String(!!r.is_public);};updateBadge();
  const up=btn('↑',()=>{if(!busy&&i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];render();}}),down=btn('↓',()=>{if(!busy&&i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];render();}}),del=btn('삭제',()=>{if(!busy&&confirm('이 슬라이드를 삭제할까요? 옷장 저장 시 반영됩니다.')){rows.splice(i,1);render();}});up.disabled=i===0;down.disabled=i===rows.length-1;up.setAttribute('aria-label','슬라이드 위로 이동');down.setAttribute('aria-label','슬라이드 아래로 이동');del.classList.add('we-delete');header.append(el('strong',`슬라이드 ${String(i+1).padStart(2,'0')}`),badge,up,down,del);box.append(header);
- const fileWrap=el('div');fileWrap.className='we-file';const fileLabel=el('label','슬라이드 이미지');fileLabel.className='we-field';const file=el('input');file.type='file';file.accept='image/*';const hint=el('p',r.file?r.file.name:r.image_path?'기존 이미지 유지':'이미지 없음');file.onchange=()=>{if(file.files[0]){r.file=file.files[0];hint.textContent=r.file.name;}};fileLabel.append(file);fileWrap.append(fileLabel,hint,btn('이미지 제거',()=>{if(busy)return;r.file=null;r.image_path=null;render();}));box.append(fileWrap);
- const pair=el('div');pair.className='we-pair';for(const [side,title] of [['left','왼쪽 캐릭터'],['right','오른쪽 캐릭터']]){const person=el('div');person.className='we-person';person.append(el('strong',title));for(const [suffix,label] of [['name','이름'],['prompt','프롬프트']]){const key=side+'_'+suffix,l=el('label',label),input=el(suffix==='prompt'?'textarea':'input');l.className='we-field';if(suffix==='name')input.type='text';input.placeholder=suffix==='name'?'캐릭터 이름':'의상 프롬프트 입력';input.value=r[key]||'';input.oninput=()=>r[key]=input.value;l.append(input);person.append(l);}pair.append(person);}box.append(pair);
- const label=el('label','공개 슬라이드 · 공개 글 또는 암호 해제 후 방문자 열람 가능'),check=el('input');label.className='we-public';check.type='checkbox';check.checked=!!r.is_public;check.onchange=()=>{r.is_public=check.checked;updateBadge();};label.prepend(check);box.append(label);list.append(box);});}
+ const fileWrap=el('div');fileWrap.className='we-file';const fileLabel=el('label','슬라이드 이미지');fileLabel.className='we-field';const file=el('input');file.type='file';file.accept='image/*';const hint=el('p',r.file?r.file.name:r.image_path?'기존 이미지 유지':'이미지 없음');file.onchange=()=>{if(file.files[0]){r.file=file.files[0];hint.textContent=r.file.name;if(design.template==='custom')refreshDesign();}};fileLabel.append(file);fileWrap.append(fileLabel,hint,btn('이미지 제거',()=>{if(busy)return;r.file=null;r.image_path=null;render();}));box.append(fileWrap);
+ const pair=el('div');pair.className='we-pair';for(const [side,title] of [['left','왼쪽 캐릭터'],['right','오른쪽 캐릭터']]){const person=el('div');person.className='we-person';person.append(el('strong',title));for(const [suffix,label] of [['name','이름'],['prompt','프롬프트']]){const key=side+'_'+suffix,l=el('label',label),input=el(suffix==='prompt'?'textarea':'input');l.className='we-field';if(suffix==='name')input.type='text';input.placeholder=suffix==='name'?'캐릭터 이름':'의상 프롬프트 입력';input.value=r[key]||'';input.oninput=()=>r[key]=input.value;input.onchange=()=>{if(design.template==='custom')refreshDesign();};l.append(input);person.append(l);}pair.append(person);}box.append(pair);
+ const label=el('label','공개 슬라이드 · 공개 글 또는 암호 해제 후 방문자 열람 가능'),check=el('input');label.className='we-public';check.type='checkbox';check.checked=!!r.is_public;check.onchange=()=>{r.is_public=check.checked;updateBadge();if(design.template==='custom')refreshDesign();};label.prepend(check);box.append(label);list.append(box);});if(design.template==='custom')refreshDesign();}
  const add=btn('슬라이드 추가',()=>{if(!busy){if(rows.length>=200){status.textContent='슬라이드는 최대 200개까지 저장할 수 있습니다.';return;}rows.push({is_public:false});render();}});
  add.textContent='+ 슬라이드 추가';add.classList.add('we-add');const save=btn('옷장 별도 저장',()=>persistWardrobe(postId).catch(()=>{}));save.className='btn btn-primary we-save';
  async function persistWardrobe(targetId){if(busy||!valid()||!targetId)throw Error('옷장 편집 상태를 확인해주세요');busy=true;save.disabled=true;add.disabled=true;list.inert=true;settingsPanel.inert=true;presetsPanel.inert=true;status.textContent='저장 중…';const uploaded=[];let committed=false;try{
