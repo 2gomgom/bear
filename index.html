@@ -413,6 +413,52 @@
   #lightboxImg{ touch-action:pan-y; }
   .hidden{ display:none !important; }
 </style>
+<style>
+.tgx{--ink:#000;--ink-soft:rgba(0,0,0,.6);--glass:rgba(255,255,255,.16);--glass-strong:rgba(255,255,255,.26);--glass-line:rgba(0,0,0,.16);--card-bg:rgba(255,255,255,.34);--accent:#1f7a6d;display:block;width:min(100%,1100px);margin:24px auto;container-type:inline-size;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;text-align:left;line-height:1.4;-webkit-text-size-adjust:100%}
+.tgx,.tgx *{box-sizing:border-box}
+/* 갤러리(반투명창) */
+.tgx .tgx-gallery{position:relative;padding:14px;padding:clamp(10px,2.2cqi,22px);border-radius:22px;border-radius:clamp(16px,3cqi,28px);background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 4px 10px rgba(5,10,30,.07);outline:none}
+.tgx .tgx-stage{position:relative;min-height:36px}
+.tgx .tgx-img-box[hidden],.tgx .tgx-arrow[hidden]{display:none!important}
+.tgx .tgx-foot{touch-action:pan-y}
+.tgx .tgx-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:12px;border-radius:clamp(10px,1.8cqi,16px);transition:height .35s ease}
+.tgx .tgx-viewport::-webkit-scrollbar{display:none}
+.tgx .tgx-track{display:flex;align-items:flex-start;margin:0;padding:0}
+.tgx .tgx-slide{flex:0 0 100%;display:flex;justify-content:center;margin:0;padding:0;scroll-snap-align:start;scroll-snap-stop:always}
+.tgx .tgx-img-box{flex:0 1 auto;min-width:0;max-width:100%;margin:0;padding:0;border-radius:clamp(10px,1.8cqi,16px);overflow:hidden}
+.tgx .tgx-img-box img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:75vh;max-height:75dvh;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;float:none!important;pointer-events:none}
+.tgx .tgx-img-box.empty{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:rgba(0,0,0,.06)}
+.tgx .tgx-img-box.empty::before{content:attr(data-label);color:var(--ink-soft);font-size:clamp(9.1px,1.4cqi,11.2px)}
+.tgx .tgx-img-box.empty img{display:none!important}
+.tgx .tgx-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:29.4px;height:29.4px;width:clamp(23.8px,4.2cqi,35px);height:clamp(23.8px,4.2cqi,35px);margin:0;border-radius:50%;border:1px solid var(--glass-line);background:var(--glass-strong);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:clamp(14px,2.66cqi,21px);font-family:inherit;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .2s;-webkit-appearance:none;appearance:none}
+.tgx .tgx-arrow:hover{background:rgba(255,255,255,.4)}
+.tgx .tgx-arrow:focus-visible,.tgx .tgx-dot:focus-visible,.tgx .tgx-copy:focus-visible,.tgx .tgx-gallery:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tgx .tgx-prev{left:10px;left:clamp(6px,1.6cqi,16px)}
+.tgx .tgx-next{right:10px;right:clamp(6px,1.6cqi,16px)}
+.tgx .tgx-foot{display:flex;align-items:center;justify-content:space-between;padding:clamp(8px,1.6cqi,14px) 4px 0;font-size:clamp(8.4px,1.33cqi,10.5px);color:var(--ink-soft)}
+.tgx .tgx-dots{display:flex;gap:clamp(6px,1.1cqi,9px)}
+.tgx .tgx-dot{width:clamp(4.9px,0.91cqi,7px);height:clamp(4.9px,0.91cqi,7px);min-width:0;padding:0;margin:0;border:0;border-radius:50%;background:rgba(0,0,0,.25);cursor:pointer;transition:width .25s,background .25s;-webkit-appearance:none;appearance:none}
+.tgx .tgx-dot.active{width:clamp(14px,2.38cqi,19.6px);border-radius:5px;background:var(--ink)}
+/* 카드 */
+.tgx .tgx-cards{margin:20px 0 0;margin:clamp(14px,2.6cqi,28px) 0 0}
+.tgx .tgx-set{display:none;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px;gap:clamp(10px,2.4cqi,24px)}
+.tgx .tgx-set.active{display:grid}
+.tgx .tgx-card{display:flex;flex-direction:column;min-width:0;height:auto;min-height:0;margin:0;padding:16px;padding:clamp(12px,2.2cqi,22px);border-radius:clamp(14px,2.6cqi,24px);background:var(--card-bg);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 4px 10px rgba(5,10,30,.07)}
+.tgx .tgx-head{display:flex;align-items:center;gap:clamp(8px,1.6cqi,14px);padding-bottom:clamp(8px,1.6cqi,14px);border-bottom:1px solid var(--glass-line)}
+.tgx .tgx-name{flex:1;min-width:0;margin:0;padding:0;text-align:left;font-size:clamp(9.8px,1.68cqi,13.3px);font-weight:700;line-height:1.4;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgx .tgx-copy{flex:none;margin:0;padding:clamp(3.5px,0.63cqi,5.6px) clamp(7px,1.33cqi,11.2px);border-radius:999px;border:1px solid var(--glass-line);background:var(--glass-strong);color:var(--ink);font:inherit;font-size:clamp(8.4px,1.26cqi,9.8px);line-height:1.4;cursor:pointer;transition:background .2s,color .2s;-webkit-appearance:none;appearance:none}
+.tgx .tgx-copy:hover{background:rgba(255,255,255,.4)}
+.tgx .tgx-copy.done{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tgx .tgx-text{flex:1 1 auto;margin:clamp(10px,1.8cqi,16px) 0 0;padding:0;overflow:visible;font-size:clamp(9.1px,1.4cqi,11.2px);line-height:1.7;color:var(--ink);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+@container (max-width:300px){.tgx .tgx-set{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.tgx .tgx-viewport,.tgx .tgx-dot{transition:none}}
+
+#wardrobeSection{width:100%;margin:16px 0} #wardrobeSection[hidden]{display:none!important} #wardrobeSection summary{cursor:pointer;font-weight:600} #wardrobeSection .tgx{font-family:inherit} #wardrobeSection .tgx-text{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0} #wardrobeSection .tgx-card,#wardrobeEditBody{min-width:0;max-width:100%;overflow-wrap:anywhere} #wardrobeEditBody textarea,#wardrobeEditBody select,#wardrobeEditBody input{max-width:100%;box-sizing:border-box} #wardrobeSection .tgx-dots{flex-wrap:wrap} #wardrobeSection img{user-select:none;-webkit-touch-callout:none}
+#wardrobeSection .tgx-gallery,#wardrobeSection .tgx-card,#wardrobeEditBody .tgx-gallery,#wardrobeEditBody .tgx-card{border-radius:var(--wardrobe-radius,22px)}
+#wardrobeSection .tgx-copy,#wardrobeSection .tgx-arrow,#wardrobeEditBody .tgx-copy{color:var(--wardrobe-button-ink,var(--ink))}
+#wardrobeEditBody details label[hidden]{display:none!important} #wardrobeEditBody details label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0} #wardrobeEditBody details input[type=color]{width:44px;height:32px;padding:2px} #wardrobeEditBody details input[type=range]{width:min(180px,100%)}
+</style>
+<style>.tgx,.tgx button,.tgx input,.tgx textarea,.tgx .tgx-name,.tgx .tgx-text{font-family:var(--wardrobe-font,Inter,"Noto Sans KR",sans-serif)!important}</style>
 </head>
 <body>
 
@@ -504,6 +550,8 @@
         <button class="btn btn-secondary" onclick="downloadFullBackup()">⬇️ 전체 백업 다운로드</button>
         <button class="btn btn-secondary" onclick="triggerBackupRestore()">⬆️ 백업 파일 적용</button>
       </div>
+      <div class="btnRow"><button class="btn btn-secondary" id="syncWardrobeImagesBtn" onclick="syncLockedWardrobeImages()">기존 옷장 이미지 동기화</button></div>
+      <div class="sub">업데이트 후 기존 옷장 이미지를 한 번 동기화해주세요. 백업 ZIP은 암호 글 원본과 암호를 포함하므로 개인적으로 보관하세요.</div>
       <input type="file" id="backupFileInput" accept="application/zip,.zip,application/json,.json" class="hidden" onchange="onBackupFileSelected(event)">
       <div class="sub" style="margin-top:-8px;">지금 갤러리의 글/태그/프로필 정보와 이미지 파일까지 zip 하나로 저장하거나, 저장해둔 백업 zip을 다시 불러올 수 있어요. 이미지가 많으면 시간이 걸릴 수 있어요.</div>
       <div class="btnRow">
@@ -851,6 +899,7 @@
     </div>
     <input type="file" id="extraFileInput" accept="image/*" multiple class="hidden" onchange="onExtraFiles(event)">
 
+    <details id="wardrobeEditor" hidden class="boxed"><summary>페어 옷장 편집</summary><div id="wardrobeEditBody"></div></details>
     <div class="btnRow">
       <button class="btn btn-primary" id="uploadSaveBtn" onclick="submitEntry()">저장하기</button>
     </div>
@@ -867,6 +916,7 @@
       <div id="detailDday" class="hidden"></div>
     </div>
     <div id="detailSubtitleTags"></div>
+    <button class="copyBtn" type="button" onclick="copyPostLink()">⧉ 게시글 링크 복사</button>
 
     <div class="hidden" id="detailCatchphraseWrap" style="margin-top:10px;">
       <div id="detailCatchphrase" style="font-size:14px; color:var(--text-muted); line-height:1.5;"></div>
@@ -901,6 +951,7 @@
       </div>
     </div>
 
+    <details id="wardrobeSection" hidden><summary>페어 옷장</summary><div id="wardrobeContent"></div></details>
     <div class="prop hidden" id="detailMemoWrap" style="margin-top:16px;">
       <div class="prop-label"><span class="heart-icon" id="detailMemoHeartIcon">❤︎</span></div>
       <div class="prop-body"><div id="detailMemo" style="font-size:13.5px; color:var(--text-muted); white-space:pre-wrap; line-height:1.6;"></div></div>
@@ -1012,7 +1063,8 @@ function resolveSlugFromUrl(){
     if(pParam){
       resolvedSlug = pParam.trim();
       /* 404.html을 거쳐서 온 경우, 주소창을 예쁜 형태로 바꿔준다 (새로고침 없이) */
-      history.replaceState(null, '', location.origin + APP_BASE_PATH + encodeURIComponent(resolvedSlug));
+      params.delete('p');
+      history.replaceState(null, '', location.origin + APP_BASE_PATH + encodeURIComponent(resolvedSlug) + (params.toString() ? '?' + params.toString() : '') + location.hash);
       return resolvedSlug;
     }
 
@@ -1043,8 +1095,17 @@ function requireWriteAccess(){
 }
 let db = null;
 let privateReady = true;    // site_private 테이블 사용 가능 여부 (주인장에게만 의미 있음)
+let galleryLoadGeneration=0;
+let gallerySaveBusy=false;
 let privateLoaded = false;  // 주인장 로그인 상태로 비공개 글까지 불러왔는지
-const unlocked = {};        // 암호 풀어서 열어본 게시글 (메모리에만 보관, 새로고침하면 사라짐)
+const unlocked = Object.create(null);
+const wardrobeUnlocks = new Map(); // memory only; never localStorage or backup
+function clearUnlockedPosts(){for(const id of Object.keys(unlocked))delete unlocked[id];wardrobeUnlocks.clear();}
+async function makeWardrobeUnlock(stub,password){
+  const nonce=stub.enc.salt+':'+stub.enc.iv;
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce+':'+password));
+  return {p_owner:currentSite.ownerId,p_post:String(stub.id),p_nonce:nonce,p_proof:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')};
+}        // 암호 풀어서 열어본 게시글 (메모리에만 보관, 새로고침하면 사라짐)
 let currentTagFilter = null;
 let currentSearchQuery = '';
 let currentSort = 'default'; // 'default' | 'newest' | 'oldest' | 'name'
@@ -1294,79 +1355,65 @@ function resolveEntry(e){ return (e && e.locked && unlocked[e.id]) ? unlocked[e.
 
 /* ============ DB (Supabase의 sites 테이블) ============ */
 async function loadDB(){
-  const slug = getSlugFromUrl();
-  privateLoaded = false;
-  const { data: row, error } = await sb.from('sites').select('id,user_id,slug,data,updated_at').eq('slug', slug).maybeSingle();
-  if(error) throw new Error('불러오기 실패: ' + error.message);
-  if(!row){
-    db = emptySiteData();
-    currentSite = { id:null, ownerId:null, slug };
-    return;
-  }
-  db = row.data || emptySiteData();
-  currentSite = { id: row.id, ownerId: row.user_id, slug: row.slug, updatedAt: row.updated_at || null };
-  if(!db.images) db.images = [];
-
-  /* 주인장 본인이 보는 경우에만 비공개/암호 글 원본을 합쳐서 불러온다 */
-  if(currentUser && row.user_id === currentUser.id){
-    const { data: priv, error: perr } = await sb.from('site_private').select('data').eq('user_id', currentUser.id).maybeSingle();
-    if(perr){
-      privateReady = false;   /* 테이블이 아직 없는 경우 등 → 비공개 기능 잠시 막기 */
-    }else{
-      privateReady = true;
-      const list = ((priv && priv.data && priv.data.entries) || []).slice().sort((a,b)=>a.pos-b.pos);
-      const privIds = new Set(list.map(x=>x.entry.id));
-      db.images = db.images.filter(e => !e.locked && !privIds.has(e.id));   /* 암호 글 껍데기·중복 제거 */
-      list.forEach(x=>{ db.images.splice(Math.min(x.pos, db.images.length), 0, x.entry); });
+  const slug=getSlugFromUrl(), generation=++galleryLoadGeneration, userId=currentUser?.id||null;
+  const valid=()=>generation===galleryLoadGeneration&&(currentUser?.id||null)===userId;
+  privateLoaded=false;clearUnlockedPosts();
+  const {data:row,error}=await sb.from('sites').select('id,user_id,slug,data,updated_at').eq('slug',slug).maybeSingle();
+  if(!valid())return;
+  if(error)throw Error('불러오기 실패: '+error.message);
+  if(!row){db=emptySiteData();currentSite={id:null,ownerId:null,slug};return;}
+  const nextDb=row.data||emptySiteData();if(!nextDb.images)nextDb.images=[];
+  let ready=true,loaded=false;
+  if(userId&&row.user_id===userId){
+    const {data:priv,error:perr}=await sb.from('site_private').select('data').eq('user_id',userId).maybeSingle();
+    if(!valid())return;
+    if(perr){ready=false;}else{
+      const list=priv?.data?.entries??[];
+      if(!Array.isArray(list)||list.some(x=>!x?.entry||!x.entry.id)){ready=false;}else{
+        const ordered=list.slice().sort((a,b)=>a.pos-b.pos),privIds=new Set(ordered.map(x=>String(x.entry.id)));
+        const missing=nextDb.images.some(e=>e.locked===true&&!privIds.has(String(e.id)));
+        if(missing||privIds.size!==ordered.length){ready=false;}else{
+          nextDb.images=nextDb.images.filter(e=>!e.locked&&!privIds.has(String(e.id)));
+          ordered.forEach(x=>nextDb.images.splice(Math.max(0,Math.min(x.pos,nextDb.images.length)),0,x.entry));loaded=true;
+        }
+      }
     }
-    privateLoaded = true;
   }
+  if(!valid())return;
+  db=nextDb;currentSite={id:row.id,ownerId:row.user_id,slug:row.slug,updatedAt:row.updated_at||null};privateReady=ready;privateLoaded=loaded;
   normalizeDbDefaults();
+  if(userId===row.user_id&&!ready)toast('비공개 글 원본을 확인하지 못했습니다. 데이터 보호를 위해 저장을 중단합니다.');
 }
-async function saveDB(){
+async function saveDB(_reason, restorePayload=null){
   if(!currentUser) throw new Error('로그인이 필요해요');
   if(currentSite.ownerId && currentSite.ownerId !== currentUser.id) throw new Error('본인 갤러리만 수정할 수 있어요');
-
-  /* 저장 충돌 방지: 내가 불러온 뒤에 다른 기기/탭이 먼저 저장했다면 덮어쓰지 않고 멈춘다 */
-  if(currentSite.id){
-    const { data: cur, error: cerr } = await sb.from('sites').select('updated_at').eq('user_id', currentUser.id).maybeSingle();
-    if(cerr) throw new Error('저장 전 확인 실패: ' + cerr.message);
-    if(cur && (cur.updated_at || null) !== (currentSite.updatedAt || null)) await handleSaveConflict();
-  }
-  const pubImages = [], privEntries = [];
-  for(let idx=0; idx<db.images.length; idx++){
-    const e = db.images[idx];
+  if(currentSite.id && (!privateReady || !privateLoaded)) throw new Error('비공개 글을 안전하게 불러오지 못했어요. 새로고침 후 다시 시도해주세요.');
+  if(gallerySaveBusy)throw Error('다른 저장이 진행 중입니다. 다시 시도해주세요.');
+  gallerySaveBusy=true;
+  try{
+  const site=currentSite, owner=currentUser.id, expected=site.updatedAt||null, snapshot=JSON.parse(JSON.stringify(db));
+  const pubImages = [], privEntries = [], ids=new Set();
+  for(let idx=0; idx<snapshot.images.length; idx++){
+    const e = snapshot.images[idx], id=String(e.id??'');
+    if(!id||id.length>512||ids.has(id)||e.locked===true)throw Error('게시글 ID 중복 또는 암호 원본 누락');ids.add(id);
     const acc = entryAccess(e);
     if(acc === 'public'){ pubImages.push(e); continue; }
+    if(!['locked','private'].includes(acc))throw Error('게시글 공개 설정 오류');
     privEntries.push({ pos: idx, entry: e });
     if(acc === 'locked') pubImages.push(await makeLockedStub(e));
   }
-  if(!privateReady && privEntries.length){
-    throw new Error('비공개/암호 글 저장 공간(site_private)이 아직 없어요. supabase_private.sql을 먼저 실행해주세요');
-  }
-  /* ① 비공개 원본 먼저 저장 → ② 공개용 데이터 저장 */
-  if(privateReady){
-    const { error: perr } = await sb.from('site_private').upsert(
-      { user_id: currentUser.id, data: { entries: privEntries }, updated_at: new Date().toISOString() },
-      { onConflict:'user_id' });
-    if(perr) throw new Error('비공개 글 저장 실패: ' + perr.message);
-  }
-  const publicData = Object.assign({}, db, { images: pubImages });
-  const nowIso = new Date().toISOString();
-  if(currentSite.id){
-    /* 내가 불러온 시점 그대로일 때만 업데이트 (그 사이 바뀌었으면 0건 → 충돌) */
-    let q = sb.from('sites').update({ data: publicData, updated_at: nowIso }).eq('user_id', currentUser.id);
-    q = currentSite.updatedAt ? q.eq('updated_at', currentSite.updatedAt) : q.is('updated_at', null);
-    const { data: rows, error } = await q.select('id,user_id,updated_at');
-    if(error) throw new Error('저장 실패: ' + error.message);
-    if(!rows || rows.length === 0) await handleSaveConflict();
-    currentSite.updatedAt = rows[0].updated_at;
-  }else{
-    const payload = { user_id: currentUser.id, slug: currentSite.slug, data: publicData, updated_at: nowIso };
-    const { data, error } = await sb.from('sites').upsert(payload, { onConflict:'user_id' }).select().maybeSingle();
-    if(error) throw new Error('저장 실패: ' + error.message);
-    currentSite.id = data.id; currentSite.ownerId = data.user_id; currentSite.updatedAt = data.updated_at || null;
-  }
+  const publicData = Object.assign({}, snapshot, { images: pubImages });
+  if(currentSite!==site||currentUser?.id!==owner)throw Error("저장 중 계정이 변경되었습니다.");
+  const {data,error}=await sb.rpc('bear_save_gallery',{
+    p_slug:site.slug,p_existing:!!site.id,p_expected:expected,
+    p_public:publicData,p_private:{entries:privEntries},
+    p_wardrobes:restorePayload?.wardrobes??null,p_presets:restorePayload?.presets??null
+  });
+  if(error){if(error.message?.includes('GALLERY_CONFLICT'))await handleSaveConflict();throw Error('저장 실패: '+error.message);}
+  if(!data?.id)throw Error('저장 결과를 확인할 수 없어요. 새로고침 후 확인해주세요.');
+  if(currentSite===site&&currentUser?.id===owner){site.id=data.id;site.ownerId=data.user_id;site.updatedAt=data.updated_at||null;privateReady=privateLoaded=true;}
+  return data;
+  }finally{gallerySaveBusy=false;}
 }
 async function handleSaveConflict(){
   if(confirm('다른 기기(또는 다른 탭)에서 이 갤러리를 먼저 수정했어요.\n덮어쓰기를 막기 위해 저장하지 않았어요.\n\n지금 새로고침해서 최신 내용을 불러올까요?\n(확인 = 새로고침 / 취소 = 이 화면 유지)')){
@@ -1388,22 +1435,61 @@ function collectAllImagePaths(data){
   (data && data.images || []).forEach(img=>{
     if(img.path) paths.add(img.path);
     (img.banners||[]).forEach(b=>{ if(b && b.path) paths.add(b.path); });
+    if(!img.banners&&img.bannerImagePath)paths.add(img.bannerImagePath);
     (img.extraImages||[]).forEach(e=>{ const p = (typeof e==='string') ? e : (e && e.path); if(p) paths.add(p); });
   });
-  return Array.from(paths).filter(p=> !/^https?:\/\//.test(p)); // 외부 URL은 우리 저장소 파일이 아니라 건너뜀
+  return Array.from(paths).filter(p=> typeof p==='string'&&!/^https?:\/\//.test(p)); // 외부 URL은 우리 저장소 파일이 아니라 건너뜀
+}
+async function wardrobeAllRows(table,columns,owner){
+ const rows=[];for(let offset=0;;offset+=200){const {data,error}=await sb.from(table).select(columns).eq('owner_id',owner).order('id').range(offset,offset+199);if(error)throw error;rows.push(...(data||[]));if(!data||data.length<200)return rows;}
+}
+async function collectWardrobeBackup(zip, ownerId){
+  const wardrobes=await wardrobeAllRows('wardrobes','id,post_id,design,revision',ownerId);
+  const result=[];
+  for(const w of wardrobes||[]){
+    const {data: slides,error: se}=await sb.from('wardrobe_slides').select('position,image_path,is_public,left_name,left_prompt,right_name,right_prompt').eq('owner_id',ownerId).eq('wardrobe_id',w.id).order('position');
+    if(se) throw se;
+    if((slides||[]).length>200)throw Error('슬라이드 200개 초과: 백업 전 옷장을 확인해주세요.');
+    const rows=[];
+    for(const sl of slides||[]){
+      const row={...sl,image_path:null};
+      if(sl.image_path){
+        const {data: blob,error: ie}=await sb.storage.from('wardrobe-images').download(sl.image_path);
+        if(ie||!blob) throw ie||new Error('옷장 이미지 누락');
+        row.archive_image='wardrobe-assets/'+crypto.randomUUID()+'.jpg';
+        zip.file(row.archive_image,blob);
+      }
+      rows.push(row);
+    }
+    const {data:check,error:ce}=await sb.from('wardrobes').select('revision').eq('id',w.id).eq('owner_id',ownerId).maybeSingle();if(ce||check?.revision!==w.revision)throw Error('백업 중 옷장이 변경되었습니다. 다시 백업해주세요.');
+    result.push({post_id:w.post_id,design:w.design,slides:rows});
+  }
+  const presets=await wardrobeAllRows('wardrobe_presets','id,name,design',ownerId);
+  const last=await wardrobeAllRows('wardrobes','id,revision',ownerId);
+  if(JSON.stringify(last.map(w=>[w.id,w.revision]))!==JSON.stringify(wardrobes.map(w=>[w.id,w.revision])))throw Error('백업 중 옷장이 변경되었습니다. 다시 백업해주세요.');
+  return {wardrobes:result,presets:presets.map(({name,design})=>({name,design}))};
 }
 async function downloadFullBackup(){
+  if(!requireWriteAccess()) return;
+  try{
   if(!db){ toast('불러올 데이터가 없어요'); return; }
+  if(!privateReady||!privateLoaded||db.images.some(e=>e.locked===true))throw Error('암호/비공개 글 원본을 불러온 뒤 백업해주세요.');
+  const snapshot=JSON.parse(JSON.stringify(db));
+  const backupSite=currentSite, backupTimestamp=currentSite.updatedAt;
   const ownerId = currentSite ? currentSite.ownerId : null;
-  const paths = collectAllImagePaths(db);
+  const paths = collectAllImagePaths(snapshot);
 
   const zip = new JSZip();
   const meta = {
-    app: 'bear-backup', version: 2,
+    app: 'bear-backup', version: 3,
     exportedAt: new Date().toISOString(),
     slug: currentSite ? currentSite.slug : null,
-    data: db
+    data: snapshot
   };
+  meta.wardrobeBackup = await collectWardrobeBackup(zip, ownerId);
+  const postIds=new Set(snapshot.images.map(e=>String(e.id)));
+  const orphanCount=meta.wardrobeBackup.wardrobes.filter(w=>!postIds.has(String(w.post_id))).length;
+  if(orphanCount)console.warn("백업에 연결되지 않은 옷장 포함",orphanCount);
   zip.file(BACKUP_JSON_NAME, JSON.stringify(meta, null, 2));
 
   let done = 0, failed = 0;
@@ -1418,6 +1504,9 @@ async function downloadFullBackup(){
     }catch(e){ failed++; }
   }
 
+  if(failed)throw Error(`이미지 ${failed}개를 담지 못했어요. 불완전한 백업을 만들지 않았습니다.`);
+  const {data:latest,error:latestError}=await sb.from('sites').select('updated_at').eq('user_id',ownerId).maybeSingle();
+  if(latestError||!latest||latest.updated_at!==backupTimestamp||currentSite!==backupSite||currentUser?.id!==ownerId)throw Error('백업 중 갤러리가 변경되었어요. 다시 백업해주세요.');
   toast('zip 파일 만드는 중...');
   const zipBlob = await zip.generateAsync({type:'blob'});
   const url = URL.createObjectURL(zipBlob);
@@ -1429,8 +1518,69 @@ async function downloadFullBackup(){
   a.click();
   document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url), 1000);
-  toast(failed ? `백업 완료! (이미지 ${failed}개는 담지 못했어요)` : `이미지 ${paths.length}개까지 포함한 백업을 다운로드했어요`);
+  toast(`이미지 ${paths.length}개와 페어 옷장까지 포함한 백업을 다운로드했어요`);
+  }catch(e){toast('백업 실패: '+(e.message||'옷장 데이터를 확인해주세요'));}
 }
+async function removePostWardrobes(ids){
+  const owner=currentUser.id;
+  const {data: rows,error}=await sb.from('wardrobes').select('id').eq('owner_id',owner).in('post_id',ids.map(String));
+  if(error) throw error;
+  if(!rows.length)return;
+  const keys=rows.map(r=>r.id);
+  const {data: slides,error: se}=await sb.from('wardrobe_slides').select('image_path').eq('owner_id',owner).in('wardrobe_id',keys);
+  if(se)throw se;
+  const {error: de}=await sb.from('wardrobes').delete().eq('owner_id',owner).in('id',keys);
+  if(de)throw de;
+  const paths=[...new Set(slides.map(r=>r.image_path).filter(Boolean))];
+  if(paths.length)await cleanupWardrobePaths(paths);
+}
+async function prepareWardrobeRestore(meta,zip,posts){
+  if(meta?.app==='bear-backup'&&meta.version>3)throw Error('지원하지 않는 백업 버전입니다.');
+  if(!meta || meta.version!==3)return null;
+  const b=meta.wardrobeBackup;
+  if(!b||!zip||!Array.isArray(b.wardrobes)||!Array.isArray(b.presets))throw Error('V3 옷장 백업 형식 오류');
+  const seen=new Set(), assets=new Map();
+  let totalAssetBytes=0;
+  for(const w of b.wardrobes){
+    if(typeof w.post_id!=='string'||!w.post_id||w.post_id.length>512||seen.has(w.post_id)||!Array.isArray(w.slides)||w.slides.length>200)throw Error('옷장 게시글 또는 슬라이드 오류');
+    seen.add(String(w.post_id));
+    for(const r of w.slides){if(!r||typeof r!=='object'||(r.image_path&&!r.archive_image))throw Error('옷장 이미지 백업 형식 오류');if(r.archive_image){
+      if(!/^wardrobe-assets\/[a-f0-9-]+\.jpg$/i.test(r.archive_image))throw Error('옷장 이미지 경로 오류');
+      const f=zip.file(r.archive_image);if(!f)throw Error('옷장 이미지 누락');
+      if(assets.has(r.archive_image))continue;
+      const blob=await f.async('blob');totalAssetBytes+=blob.size;if(totalAssetBytes>268435456)throw Error('옷장 복원 이미지 총량 256MiB 초과');const bytes=new Uint8Array(await blob.slice(0,3).arrayBuffer());
+      if(blob.size>10485760||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)throw Error('옷장 JPEG 형식 오류');
+      assets.set(r.archive_image,blob);
+    }}
+  }
+  for(const p of b.presets)if(typeof p.name!=='string'||!p.name.trim()||p.name.length>120)throw Error('프리셋 이름 오류');
+  return {b,assets};
+}
+async function stageWardrobeRestore(plan,owner){
+  if(!plan)return null;
+  const uploaded=[],payload=[];
+  try{
+    for(const w of plan.b.wardrobes){const slides=[];
+      for(const r of w.slides){let path=null;
+        if(r.archive_image){const blob=plan.assets.get(r.archive_image);path=owner+'/'+crypto.randomUUID()+'.jpg';const {error}=await sb.storage.from('wardrobe-images').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;uploaded.push(path);if(r.is_public===true)await ensureWardrobeImageCopy(owner,path,blob);}
+        slides.push({image_path:path,is_public:r.is_public===true,left_name:String(r.left_name||''),left_prompt:String(r.left_prompt||''),right_name:String(r.right_name||''),right_prompt:String(r.right_prompt||'')});
+      }payload.push({post_id:String(w.post_id),design:normalizeWardrobeDesign(w.design),slides});
+    }
+    return {wardrobes:payload,presets:plan.b.presets.map(p=>({name:p.name,design:normalizeWardrobeDesign(p.design)})),uploaded};
+  }catch(e){if(uploaded.length)console.warn('Staged wardrobe files may require owner cleanup',uploaded);throw e;}
+}
+function validateRestorePosts(data){
+  const ids=new Set();
+  for(const e of data.images){const id=String(e?.id??'');if(!id||id.length>512||ids.has(id)||e.locked===true)throw Error('백업에 중복 ID 또는 암호 원본 없는 게시글이 있어요. 소유자 전체 백업을 사용해주세요.');ids.add(id);
+    if(!['public','private','locked'].includes(entryAccess(e)))throw Error('백업 공개 설정 오류');
+    if(entryAccess(e)==='locked'&&(typeof e.lockPassword!=='string'||!e.lockPassword))throw Error('암호 게시글의 원본 암호가 누락되었습니다.');}
+}
+function remapRestoreImages(data,paths){
+  const apply=(obj,key)=>{if(obj&&paths.has(obj[key]))obj[key]=paths.get(obj[key]);};
+  for(const k of ['avatarPath','headerImagePath','bgImagePath'])apply(data.profile,k);
+  for(const img of data.images){apply(img,'path');apply(img,'bannerImagePath');for(const b of img.banners||[])apply(b,'path');img.extraImages=(img.extraImages||[]).map(e=>typeof e==='string'?(paths.get(e)||e):(apply(e,'path'),e));}
+}
+
 function triggerBackupRestore(){
   if(!requireWriteAccess()) return;
   document.getElementById('backupFileInput').click();
@@ -1440,11 +1590,13 @@ async function onBackupFileSelected(event){
   event.target.value = '';
   if(!file) return;
   if(!requireWriteAccess()) return;
-  if(!confirm('백업 파일을 적용하면 지금 갤러리의 글/태그/프로필/이미지가 모두 이 파일 내용으로 덮어써져요. 계속할까요?')){ return; }
+  if(gallerySaveBusy){toast('다른 저장이 진행 중입니다.');return;}
+  if(!privateReady||!privateLoaded){toast('비공개 글 원본을 먼저 불러와주세요.');return;}
+  if(!confirm('백업을 적용하면 갤러리의 글/태그/프로필/이미지가 교체됩니다. V3 백업은 옷장과 프리셋도 교체하며, 이전 형식은 기존 옷장을 유지합니다. 계속할까요?')){ return; }
 
   try{
     const isZip = /\.zip$/i.test(file.name) || file.type === 'application/zip';
-    let restoredData, zip = null;
+    let restoredData, zip = null, meta;
 
     if(isZip){
       toast('백업 파일을 여는 중...');
@@ -1452,10 +1604,10 @@ async function onBackupFileSelected(event){
       let metaFile = zip.file(BACKUP_JSON_NAME);
       if(!metaFile){ const jsonFiles = zip.file(/\.json$/i); metaFile = jsonFiles && jsonFiles[0]; }
       if(!metaFile) throw new Error('백업 파일 안에 정보(json)가 없어요');
-      const parsed = JSON.parse(await metaFile.async('string'));
+      const parsed = meta = JSON.parse(await metaFile.async('string'));
       restoredData = (parsed && typeof parsed === 'object' && parsed.data) ? parsed.data : parsed;
     }else{
-      const parsed = JSON.parse(await file.text());
+      const parsed = meta = JSON.parse(await file.text());
       restoredData = (parsed && typeof parsed === 'object' && parsed.data) ? parsed.data : parsed;
     }
 
@@ -1463,27 +1615,39 @@ async function onBackupFileSelected(event){
       throw new Error('올바른 백업 파일이 아니에요');
     }
 
+    validateRestorePosts(restoredData);
+    const restoreOwner=currentUser.id;
+    const restoreSite=currentSite,restoreTimestamp=currentSite.updatedAt;
+    const wardrobePlan=await prepareWardrobeRestore(meta,zip,restoredData.images);
     if(zip){
       const paths = collectAllImagePaths(restoredData);
-      let done = 0, failed = 0;
+      let done = 0, failed = 0;const remapped=new Map();
       for(const p of paths){
         done++;
         toast(`이미지 복원 중... (${done}/${paths.length})`);
         const entry = zip.file(p);
-        if(!entry) continue;
+        if(!entry){failed++;continue;}
         try{
           const blob = await entry.async('blob');
-          const key = storageKeyFor(currentUser.id, p);
-          const { error } = await sb.storage.from(BUCKET).upload(key, blob, { upsert:true, contentType: blob.type || guessMime(p), cacheControl:'31536000' });
-          if(error) throw error;
+          const ext=(/\.([a-z0-9]{1,8})$/i.exec(p)||[])[1]||'jpg';
+          const newPath='images/'+crypto.randomUUID()+'.'+ext;
+          const key = storageKeyFor(restoreOwner,newPath);
+          const { error } = await sb.storage.from(BUCKET).upload(key, blob, { upsert:false, contentType: guessMime(p), cacheControl:'31536000' });
+          if(error) throw error;remapped.set(p,newPath);
         }catch(e){ failed++; }
       }
-      if(failed) toast(`이미지 ${failed}개는 복원하지 못했어요`);
+      if(failed) throw Error(`일반 이미지 ${failed}개 복원 실패: 기존 데이터는 교체하지 않았습니다. 새로 업로드된 미참조 파일은 별도 확인이 필요합니다.`);
+      remapRestoreImages(restoredData,remapped);
     }
 
+    const staged=await stageWardrobeRestore(wardrobePlan,restoreOwner);
+    if(!hasWriteAccess()||currentUser.id!==restoreOwner||currentSite!==restoreSite||currentSite.updatedAt!==restoreTimestamp)throw Error("복원 중 계정이나 갤러리가 변경됐어요.");
+    const previousDb=db;
     db = restoredData;
     normalizeDbDefaults();
-    await saveDB();
+    let result;try{result=await saveDB("backup restore",staged);}catch(e){if(currentSite===restoreSite&&currentUser?.id===restoreOwner)db=previousDb;throw e;}
+    clearUnlockedPosts();lockCache.clear();closeModal("detailModal");closeModal("lockModal");
+    if(result.old_paths?.length){try{await cleanupWardrobePaths(result.old_paths);}catch(e){console.warn("이전 옷장 이미지 정리 확인 필요",e);}}
     blobCache = {}; // 새로 올라간 이미지를 다시 받아오도록 캐시 비우기
     renderProfile(); applyTheme(); renderFilters(); renderGallery();
     closeModal('settingsModal');
@@ -1497,7 +1661,15 @@ async function onBackupFileSelected(event){
 async function init(){
   const { data:{ session } } = await sb.auth.getSession();
   currentUser = session ? session.user : null;
-  sb.auth.onAuthStateChange((_event, newSession)=>{ currentUser = newSession ? newSession.user : null; onAuthChange(); });
+  sb.auth.onAuthStateChange((_event, newSession)=>{
+    const before=currentUser?.id||null, after=newSession?.user?.id||null;currentUser=newSession?.user||null;
+    if(before!==after){++galleryLoadGeneration;clearUnlockedPosts();lockCache.clear();++wardrobeEditGeneration;wardrobeDraftSave=null;
+      closeModal('detailModal');closeModal('lockModal');closeModal('uploadModal');closeModal('lightboxModal');
+      document.getElementById('wardrobeEditBody').replaceChildren();
+      if(currentSite?.ownerId===before&&before){db=emptySiteData();privateLoaded=false;blobCache={};renderProfile();renderFilters();renderGallery();}
+      setTimeout(async()=>{if(getSlugFromUrl())await refreshAll();await onAuthChange();},0);
+    }else setTimeout(()=>onAuthChange(),0);
+  });
 
   const slug = getSlugFromUrl();
   if(!slug){
@@ -1512,6 +1684,7 @@ async function init(){
   document.getElementById('app').classList.remove('hidden');
   await refreshAll();
   await onAuthChange();
+  await restorePostLink();
 }
 async function refreshAll(){
   try{ await loadDB(); renderProfile(); applyTheme(); renderFilters(); renderGallery(); }
@@ -1574,10 +1747,12 @@ async function loginWithGoogle(){
   if(error) toast(error.message || '로그인 실패');
 }
 async function logout(){
-  await sb.auth.signOut();
-  currentUser = null;
+  const {error}=await sb.auth.signOut();if(error){toast(error.message);return;}
+  currentUser = null;clearUnlockedPosts();lockCache.clear();
   myOwnSlug = null;
   closeModal('settingsModal');
+  closeModal('detailModal');closeModal('lockModal');closeModal('uploadModal');closeModal('lightboxModal');
+  if(getSlugFromUrl())await refreshAll();
   document.getElementById('fabBtn').classList.add('hidden');
   toast('로그아웃 됐어요');
   updateAccountUI();
@@ -1623,7 +1798,48 @@ function openSettings(){
   updateAccountUI();
   document.getElementById('settingsModal').classList.add('show');
 }
-function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+  if(id==='detailModal'){
+    ++wardrobeRequest; currentDetailId=null;
+    const section=document.getElementById('wardrobeSection'); section.hidden=true; section.open=false; section.ontoggle=null;
+    document.getElementById('wardrobeContent').replaceChildren();
+  }
+  if(id==='lockModal'){lockTargetId=null;document.getElementById('lockPwInput').value='';}
+  if(id==='detailModal' || id==='lockModal'){
+    if(id==='lockModal' && document.getElementById('detailModal').classList.contains('show')) return;
+    clearPostLink();
+  }
+}
+function postUrl(id){
+  const url = new URL(location.href);
+  if(id == null) url.searchParams.delete('post'); else url.searchParams.set('post', String(id));
+  return url;
+}
+function clearPostLink(){
+  if(new URL(location.href).searchParams.has('post')) history.replaceState(null,'',postUrl(null));
+}
+function copyPostLink(){
+  if(currentDetailId == null || !currentSite || !currentSite.slug) return;
+  const url = new URL(APP_BASE_PATH, location.origin);
+  url.searchParams.set('u', currentSite.slug);
+  url.searchParams.set('post', String(currentDetailId));
+  copyText(url.href);
+}
+async function restorePostLink(){
+  const id = new URL(location.href).searchParams.get('post');
+  if(!id){
+    closeModal('detailModal');closeModal('lockModal');
+    return;
+  }
+  const entry = db && db.images && db.images.find(e=>String(e.id)===id);
+  if(!entry || (entryAccess(entry)==='private' && !hasWriteAccess())){
+    closeModal('detailModal');closeModal('lockModal');
+    clearPostLink(); toast('게시글을 찾을 수 없거나 열람 권한이 없어요'); return;
+  }
+  await openDetail(entry.id, true);
+}
+window.addEventListener('popstate', ()=>{ if(db) restorePostLink(); });
 
 /* ============ 온보딩(첫 로그인 시 내 갤러리 만들기) ============ */
 function openOnboardModal(){
@@ -2239,36 +2455,36 @@ function attachHeaderCropDrag(boxEl, which){
 }
 async function putProfileImage(file, pathBase){
   const { base64: b64, ext, blob: cleanBlob } = await prepareImageForUpload(file);
-  const path = `${pathBase}.${ext}`;
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');
+  const path = `${pathBase}-${nonce}.${ext}`;
   await putImageFile(path, b64, ext==='png' ? 'image/png' : 'image/jpeg');
   return { path, cleanBlob };
 }
+let profileSaving = false;
 async function saveProfile(){
-  if(!requireWriteAccess()) return;
+  if(profileSaving || !requireWriteAccess()) return;
+  profileSaving = true;
+  const previous = {...db.profile};
+  const uploaded = [];
+  const replaced = new Set();
+  let committed = false;
   try{
     toast('저장 중...');
-    if(pendingProfileFile){
-      const { path, cleanBlob } = await putProfileImage(pendingProfileFile, 'images/profile-avatar');
-      db.profile.avatarPath = path;
+    for(const [file, field, base] of [
+      [pendingProfileFile, 'avatarPath', 'images/profile-avatar'],
+      [pendingHeaderFile, 'headerImagePath', 'images/profile-header'],
+      [pendingBgFile, 'bgImagePath', 'images/profile-bg']
+    ]){
+      if(!file) continue;
+      const {path, cleanBlob} = await putProfileImage(file, base);
+      uploaded.push(path);
+      if(previous[field]) replaced.add(previous[field]);
+      db.profile[field] = path;
       blobCache[path] = URL.createObjectURL(cleanBlob);
-      pendingProfileFile = null;
     }
-    if(pendingHeaderFile){
-      const { path, cleanBlob } = await putProfileImage(pendingHeaderFile, 'images/profile-header');
-      db.profile.headerImagePath = path;
-      blobCache[path] = URL.createObjectURL(cleanBlob);
-      pendingHeaderFile = null;
-    }else if(pendingHeaderRemove && db.profile.headerImagePath){
-      await deleteImageFile(db.profile.headerImagePath);
-      delete blobCache[db.profile.headerImagePath];
+    if(!pendingHeaderFile && pendingHeaderRemove){
+      if(previous.headerImagePath) replaced.add(previous.headerImagePath);
       db.profile.headerImagePath = '';
-      pendingHeaderRemove = false;
-    }
-    if(pendingBgFile){
-      const { path, cleanBlob } = await putProfileImage(pendingBgFile, 'images/profile-bg');
-      db.profile.bgImagePath = path;
-      blobCache[path] = URL.createObjectURL(cleanBlob);
-      pendingBgFile = null;
     }
     db.profile.name = document.getElementById('inProfileName').value.trim();
     db.profile.bio = document.getElementById('inProfileBio').value.trim();
@@ -2289,11 +2505,31 @@ async function saveProfile(){
     db.profile.headerPosXDesktop = Math.round(pendingHeaderPos.dX);
     db.profile.headerPosYDesktop = Math.round(pendingHeaderPos.dY);
     await saveDB('프로필 업데이트');
+    committed = true;
+    pendingProfileFile = pendingHeaderFile = pendingBgFile = null;
+    pendingHeaderRemove = false;
+    const retained = new Set(collectAllImagePaths(db));
+    for(const path of replaced){
+      if(retained.has(path) || !/^images\/profile-(avatar|header|bg)(?:-[a-f0-9]{32})?\.(?:jpg|jpeg|png)$/i.test(path)) continue;
+      await deleteImageFile(path);
+      if(typeof blobCache[path] === 'string' && blobCache[path].startsWith('blob:')) URL.revokeObjectURL(blobCache[path]);
+      delete blobCache[path];
+    }
     renderProfile();
     applyTheme();
     closeModal('profileModal');
     toast('프로필이 저장됐어요');
-  }catch(e){ toast(e.message || '저장 실패'); }
+  }catch(e){
+    if(!committed){
+      db.profile = previous;
+      // Keep uploaded files: a lost network response may hide a successful server commit.
+      for(const path of uploaded){
+        if(typeof blobCache[path] === 'string' && blobCache[path].startsWith('blob:')) URL.revokeObjectURL(blobCache[path]);
+        delete blobCache[path];
+      }
+    }
+    toast(e.message || '저장 실패');
+  }finally{ profileSaving = false; }
 }
 function renderProfile(){
   document.getElementById('profileName').textContent = db.profile.name || '이미지 아카이브';
@@ -2500,6 +2736,7 @@ function openEntryForm(id){
   extraItems = [];
   document.getElementById('uploadFileInput').value = '';
   document.getElementById('upBannerFileInput').value = '';
+  document.getElementById('uploadSaveBtn').disabled=false;
   const titleEl = document.getElementById('uploadModalTitle');
   const preview = document.getElementById('uploadPreview');
   const pickLabel = document.getElementById('uploadPickLabel');
@@ -2557,6 +2794,7 @@ function openEntryForm(id){
   renderCategoryColorPicker();
   renderExtraImagesEditor();
   document.getElementById('uploadModal').classList.add('show');
+  void openWardrobeEditor(id || null);
 }
 function onUploadFile(e){
   const file = e.target.files[0]; if(!file) return;
@@ -2819,12 +3057,15 @@ async function submitEntry(){
     await saveDB(`db 업데이트: ${id} ${isEditingId ? '수정' : '추가'}`);
 
     const wasEditing = !!isEditingId;
+    let wardrobeError=null;
+    if(!wasEditing && wardrobeDraftSave?.generation===wardrobeEditGeneration){try{await wardrobeDraftSave.save(id);}catch(e){wardrobeError=e;}}
+    if(wardrobeError){renderFilters();renderGallery();toast('게시글은 저장됐지만 옷장 저장 실패: '+(wardrobeError.message||String(wardrobeError)));document.getElementById('uploadSaveBtn').textContent='게시글 저장 완료';const draft=wardrobeDraftSave;wardrobeDraftSave=null;document.getElementById('wardrobeEditBody').append(Object.assign(document.createElement('p'),{textContent:'게시글은 저장되었습니다. 아래 버튼으로 옷장 저장을 다시 시도하세요.'}));const retry=document.createElement('button');retry.type='button';retry.textContent='옷장 저장 재시도';retry.onclick=async()=>{retry.disabled=true;try{isEditingId=null;await draft.save(id);closeModal('uploadModal');toast('옷장 저장 완료');}catch(e){toast(e.message||'옷장 저장 실패');}finally{retry.disabled=false;}};document.getElementById('wardrobeEditBody').append(retry);return;}
     closeModal('uploadModal');
     if(wasEditing) closeModal('detailModal');
     renderFilters(); renderGallery();
     toast(wasEditing ? '수정됐어요' : '백업 완료');
   }catch(e){ toast(e.message || '저장 실패'); }
-  finally{ btn.disabled = false; isEditingId = null; }
+  finally{ btn.disabled = btn.textContent==='게시글 저장 완료'; isEditingId = null; }
 }
 
 /* ============ 제목 검색 ============ */
@@ -3095,10 +3336,9 @@ async function bulkDelete(){
     db.images = prev; toast(err.message || '삭제 실패'); renderFilters(); renderGallery(); return;
   }
   /* 저장이 성공한 뒤에 이미지 파일을 지운다 (실패해도 글은 이미 지워져 있어서 안전) */
-  for(const t of targets){
-    const paths = [t.path, ...(t.banners||[]).map(b=>b.path), ...(t.extraImages||[]).map(x=>x.path)];
-    for(const p of paths){ try{ await deleteImageFile(p); }catch(e){ /* 무시 */ } }
-  }
+  try{await removePostWardrobes(targets.map(t=>t.id));}catch(e){console.warn("Wardrobe cleanup deferred",e);}
+  const remaining=new Set(collectAllImagePaths(db));
+  for(const p of collectAllImagePaths({images:targets})){if(!remaining.has(p)){try{await deleteImageFile(p);}catch(e){console.warn(e);}}}
   toggleSelectMode();
   renderFilters(); renderGallery();
   toast(`${n}개 글을 삭제했어요`);
@@ -3471,29 +3711,38 @@ async function submitUnlock(){
   const pw = document.getElementById('lockPwInput').value;
   if(!stub || !pw) return;
   const btn = document.getElementById('lockSubmitBtn');
+  if(btn.disabled)return;
   btn.disabled = true;
   try{
     const entry = await decryptEntry(stub.enc, pw);
+    const proof=await makeWardrobeUnlock(stub,pw);
+    if(lockTargetId!==stub.id || !document.getElementById('lockModal').classList.contains('show') || db.images.find(i=>i.id===stub.id)!==stub) return;
+    document.getElementById('lockPwInput').value='';
     entry.tags = entry.tags || {appearance:[], outfit:[]};
     entry.tags.appearance = entry.tags.appearance || [];
     entry.tags.outfit = entry.tags.outfit || [];
     entry.extraImages = entry.extraImages || [];
     unlocked[stub.id] = entry;
-    closeModal('lockModal');
+    wardrobeUnlocks.set(String(stub.id),proof);
+    document.getElementById('lockModal').classList.remove('show');
     renderFilters(); renderGallery();
-    openDetail(stub.id);
+    openDetail(stub.id, true);
   }catch(e){
     document.getElementById('lockErr').textContent = '암호가 맞지 않아요';
   }finally{ btn.disabled = false; }
 }
-async function openDetail(id){
+async function openDetail(id, fromHistory=false){
   let img = db.images.find(i=>i.id===id);
-  if(!img) return;
+  if(!img || (entryAccess(img)==='private' && !hasWriteAccess())) return;
+  if(new URL(location.href).searchParams.get('post')!==String(id)){
+    history[fromHistory?'replaceState':'pushState'](null,'',postUrl(id));
+  }
   if(img.locked){
-    if(!unlocked[id]){ openLockModal(id); return; }
+    if(!unlocked[id]){++wardrobeRequest;currentDetailId=null;document.getElementById('detailModal').classList.remove('show');document.getElementById('wardrobeContent').replaceChildren();openLockModal(id); return; }
     img = unlocked[id];
   }
   currentDetailId = id;
+  void loadWardrobePreview(id);
   document.getElementById('detailEditButtons').classList.toggle('hidden', !hasWriteAccess());
   updateDetailPinBtn(img.pinned);
   document.getElementById('detailTitle').textContent = img.title || '(제목 없음)';
@@ -3583,15 +3832,12 @@ async function deleteCurrentImage(){
   if(!img) return;
   try{
     toast('삭제 중...');
-    await deleteImageFile(img.path);
-    for(const banner of (img.banners||[])){
-      try{ await deleteImageFile(banner.path); }catch(e){ /* 이미 없으면 무시 */ }
-    }
-    for(const extra of (img.extraImages||[])){
-      try{ await deleteImageFile(extra.path); }catch(e){ /* 개별 파일 삭제 실패는 무시하고 계속 진행 */ }
-    }
-    db.images = db.images.filter(i=>i.id!==currentDetailId);
-    await saveDB();
+    const prev=db.images.slice();
+    db.images=db.images.filter(i=>i.id!==img.id);
+    try{await saveDB();}catch(e){db.images=prev;throw e;}
+    try{await removePostWardrobes([img.id]);}catch(e){console.warn('Wardrobe cleanup deferred',e);}
+    const remaining=new Set(collectAllImagePaths(db));
+    for(const path of collectAllImagePaths({images:[img]})){if(!remaining.has(path)){try{await deleteImageFile(path);}catch(e){console.warn(e);}}}
     closeModal('detailModal');
     renderFilters(); renderGallery();
     toast('삭제됐어요');
@@ -3605,6 +3851,177 @@ document.addEventListener('dragstart', (e)=>{ if(e.target && e.target.tagName ==
 setupBgTypeChips();
 setupCategoryColorChips();
 init();
+
+// Wardrobe viewer: public, owner, or password-proof RPC (no plaintext private slides).
+const wardrobeDefaults={ink:'#000000',glass:'#ffffff',opacity:16,cardOpacity:34,border:'#000000',borderOpacity:16,button:'#ffffff',buttonOpacity:26,buttonInk:'#000000',radius:22,openLabel:'페어 옷장',closeLabel:'페어 옷장 닫기',copyLabel:'복사',icon:'none',font:'default'};
+const wardrobeFonts={default:['곰카이브 기본','Inter, "Noto Sans KR", sans-serif',''],galmuri:['갈무리11','Galmuri11, sans-serif','https://cdn.jsdelivr.net/npm/galmuri@2.39.2/dist/galmuri.css'],serif:['Noto Serif KR','"Noto Serif KR", serif','https://fonts.googleapis.com/css2?family=Noto+Serif+KR&display=swap'],gowun:['고운바탕','"Gowun Batang", serif','https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap'],pen:['나눔펜스크립트','"Nanum Pen Script", cursive','https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap']};
+function normalizeWardrobeDesign(raw){
+ const d={...wardrobeDefaults};raw=raw||{};
+ for(const k of ['ink','glass','border','button','buttonInk'])if(typeof raw[k]==='string'&&/^#[0-9a-f]{6}$/i.test(raw[k]))d[k]=raw[k];
+ for(const k of ['opacity','cardOpacity','borderOpacity','buttonOpacity','radius'])if(typeof raw[k]==='number'&&Number.isFinite(raw[k]))d[k]=Math.max(0,Math.min(k==='radius'?48:100,raw[k]));
+ for(const k of ['openLabel','closeLabel','copyLabel'])if(typeof raw[k]==='string'&&raw[k].trim())d[k]=raw[k].trim().slice(0,60);
+ d.template=['glass','custom'].includes(raw.template)?raw.template:'glass';d.customHtml=typeof raw.customHtml==='string'?raw.customHtml.slice(0,40000):'';if(['none','♡','✦','◇','☁'].includes(raw.icon))d.icon=raw.icon;if(Object.hasOwn(wardrobeFonts,raw.font))d.font=raw.font;return d;
+}
+function applyWardrobeDesign(root,raw){
+ const d=normalizeWardrobeDesign(raw),rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a/100})`;
+ for(const [k,v] of Object.entries({'--ink':d.ink,'--ink-soft':rgba(d.ink,60),'--glass':rgba(d.glass,d.opacity),'--card-bg':rgba(d.glass,d.cardOpacity),'--glass-line':rgba(d.border,d.borderOpacity),'--glass-strong':rgba(d.button,d.buttonOpacity),'--wardrobe-button-ink':d.buttonInk,'--wardrobe-radius':d.radius+'px'}))root.style.setProperty(k,v);
+ const font=wardrobeFonts[d.template==='custom'?'default':d.font];if(font[2]&&!document.querySelector('link[data-wardrobe-font="'+(d.template==='custom'?'default':d.font)+'"]')){const link=document.createElement('link');link.rel='stylesheet';link.href=font[2];link.dataset.wardrobeFont=d.template==='custom'?'default':d.font;link.addEventListener('error',()=>{console.warn('Wardrobe font CDN load failed',d.font);link.remove();},{once:true});document.head.append(link);}root.style.setProperty('--wardrobe-font',font[1]);root.style.fontFamily=font[1];
+ return d;
+}
+
+function wardrobeTemplateFrame(design,slide){
+ const iframe=document.createElement('iframe');iframe.setAttribute('sandbox','allow-scripts');iframe.referrerPolicy='no-referrer';iframe.title='옷장 디자인';iframe.style.cssText='width:100%;height:440px;border:0;background:transparent;display:block';
+ const doc=document.implementation.createHTMLDocument('');const meta=doc.createElement('meta');meta.httpEquiv='Content-Security-Policy';const nonce=crypto.randomUUID().replace(/-/g,'');meta.content="default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";doc.head.prepend(meta);
+ const parsed=document.createElement('template');parsed.innerHTML=design.customHtml;
+ const allowed=new Set(['DIV','SECTION','ARTICLE','HEADER','FOOTER','P','SPAN','H1','H2','H3','STRONG','EM','B','I','UL','OL','LI','BR','HR']);
+ const slots=new Set(['left_name','right_name','left_prompt','right_prompt']),seen=new Set();let hasImage=false;
+ const root=doc.createElement('div');root.className='tgx';doc.body.append(root);
+ const style=doc.createElement('style');style.textContent='body{margin:0;overflow-wrap:anywhere} [data-slot]{white-space:pre-wrap}';doc.head.append(style);
+ function clean(n,parent){if(n.nodeType===3){parent.append(doc.createTextNode(n.textContent));return;}if(n.nodeType!==1||!allowed.has(n.tagName))return;const x=doc.createElement(n.tagName);for(const a of ['class','style'])if(n.hasAttribute(a))x.setAttribute(a,n.getAttribute(a));parent.append(x);const slot=n.getAttribute('data-slot');if(slot==='image'){hasImage=true;const im=doc.createElement('img');im.alt='옷장 이미지';im.draggable=false;im.style.cssText='display:block;max-width:100%;height:auto;margin:auto';if(slide.imageData)im.src=slide.imageData;else x.textContent='이미지 없음';if(slide.imageData)x.append(im);return;}if(slots.has(slot)){seen.add(slot);x.setAttribute('data-slot',slot);x.textContent=slide[slot]||'';return;}for(const c of n.childNodes)clean(c,x);}
+ for(const n of parsed.content.childNodes)clean(n,root);
+ if(seen.size!==slots.size)throw Error('커스텀 HTML에 이름과 프롬프트 슬롯 4개가 필요합니다.');
+ const script=doc.createElement('script');script.setAttribute('nonce',nonce);script.textContent=`const report=()=>parent.postMessage({type:'bear-wardrobe-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');new ResizeObserver(report).observe(document.body);addEventListener('load',report);addEventListener('contextmenu',e=>e.preventDefault());addEventListener('dragstart',e=>e.preventDefault());report();`;doc.body.append(script);
+ iframe.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;iframe.dataset.hasImage=String(hasImage);return iframe;
+}
+
+window.addEventListener('message',event=>{
+ if(event.origin!=='null'||event.data?.type!=='bear-wardrobe-height'||!Number.isFinite(event.data.height))return;
+ for(const frame of document.querySelectorAll('iframe[title="옷장 디자인"]')){
+  if(frame.contentWindow===event.source){frame.style.height=Math.max(40,Math.min(20000,Math.ceil(event.data.height)+2))+'px';break;}
+ }
+});
+let wardrobeRequest = 0;
+async function loadWardrobePreview(postId){
+  const token = ++wardrobeRequest;
+  const section = document.getElementById('wardrobeSection');
+  const content = document.getElementById('wardrobeContent');
+  section.ontoggle=null; section.hidden = true; section.open = false; content.replaceChildren();
+  if(!currentSite?.ownerId) return;
+  const parentPost=db.images.find(e=>String(e.id)===String(postId));
+  if(!parentPost)return;
+  const owner=currentSite.ownerId, isOwner=hasWriteAccess();
+  const lockedVisitor=!isOwner&&parentPost.locked===true;
+  const proof=lockedVisitor?wardrobeUnlocks.get(String(postId)):null;
+  if(!isOwner&&(lockedVisitor?!proof:entryAccess(parentPost)!=='public'))return;
+  const valid = () => token === wardrobeRequest && currentDetailId === postId && currentSite?.ownerId === owner && hasWriteAccess()===isOwner && (!lockedVisitor||wardrobeUnlocks.get(String(postId))===proof);
+  try {
+    let w,slides;
+    if(lockedVisitor){
+      const {data,error}=await sb.rpc('bear_read_locked_wardrobe',proof);if(error)throw error;
+      if(!data||!valid())return;w=data;slides=data.slides;
+    }else{
+      const {data,error}=await sb.from('wardrobes').select('id,design').eq('owner_id',owner).eq('post_id',String(postId)).maybeSingle();
+      if(error)throw error;if(!data||!valid())return;w=data;
+      const result=await sb.from('wardrobe_slides').select('id,position,image_path,left_name,left_prompt,right_name,right_prompt,is_public').eq('wardrobe_id',w.id).eq('owner_id',owner).order('position').order('id');
+      if(result.error)throw result.error;slides=result.data;
+    }
+    if(!valid()||!Array.isArray(slides)||!slides.length)return;
+    if(!isOwner)slides=slides.filter(slide=>slide.is_public===true);
+    if(!slides.length)return;
+    const make=(tag,cls,text)=>{const el=document.createElement(tag); if(cls)el.className=cls; if(text!==undefined)el.textContent=text; return el;};
+    const root=make('div','tgx'), gallery=make('div','tgx-gallery'), stage=make('div','tgx-stage'), frame=make('div','tgx-img-box'), foot=make('div','tgx-foot'), dots=make('div','tgx-dots'), counter=make('span'), cards=make('div','tgx-set active');
+    const button=(cls,text,fn)=>{const b=make('button',cls,text); b.type='button'; b.onclick=fn; return b;};
+    const design=applyWardrobeDesign(root,w.design); const summary=section.querySelector('summary'); const updateLabel=()=>{summary.textContent=(design.icon==='none'?'':design.icon+' ')+(section.open?design.closeLabel:design.openLabel);};section.ontoggle=updateLabel;updateLabel();
+    let index=0, renderToken=0, transition=null;
+    const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function animateSlide(el,direction){if(!direction||reducedMotion()||!el.animate)return;return el.animate([{opacity:.35,transform:`translateX(${direction*12}px)`},{opacity:1,transform:"translateX(0)"}],{duration:220,easing:"ease-out"});}
+    const prev=button('tgx-arrow tgx-prev','‹',()=>show(index-1)), next=button('tgx-arrow tgx-next','›',()=>show(index+1));
+    prev.setAttribute('aria-label','이전 이미지'); next.setAttribute('aria-label','다음 이미지');
+    stage.append(frame,prev,next); foot.append(dots,counter); gallery.append(stage,foot); root.append(gallery,cards); content.append(root);
+    const dotButtons=slides.map((_,i)=>{const b=button('tgx-dot','',()=>show(i));b.setAttribute('aria-label',`${i+1}번 이미지`);dots.append(b);return b;});
+    prev.hidden=next.hidden=slides.length<2;
+    function card(name,prompt){const c=make('div','tgx-card'),h=make('div','tgx-head');h.append(make('div','tgx-name',name),button('tgx-copy',design.copyLabel,()=>copyText(prompt||'')));c.append(h,make('div','tgx-text',prompt||''));return c;}
+    async function show(n){
+      if(!valid())return; const direction=renderToken?Math.sign(n-index):0; index=(n+slides.length)%slides.length; const slide=slides[index], r=++renderToken;
+      transition?.cancel(); transition=animateSlide(cards,direction);
+      counter.textContent=`${index+1} / ${slides.length}${slide.is_public?'':' · 비공개'}`;
+      dotButtons.forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-current',i===index?'true':'false');});
+      frame.hidden=false;let customFrame=null;cards.replaceChildren(card(slide.left_name,slide.left_prompt),card(slide.right_name,slide.right_prompt)); if(design.template==='custom'&&design.customHtml.trim()){try{const f=wardrobeTemplateFrame(design,slide);customFrame=f;f.style.gridColumn='1 / -1';const actions=make('div');actions.style.gridColumn='1 / -1';actions.append(button('tgx-copy','왼쪽 '+design.copyLabel,()=>copyText(slide.left_prompt||'')),button('tgx-copy','오른쪽 '+design.copyLabel,()=>copyText(slide.right_prompt||'')));cards.replaceChildren(f,actions);}catch(e){console.warn('Custom template fallback',e);}}
+      frame.replaceChildren();frame.classList.add('empty');frame.dataset.label='이미지 없음';
+      if(lockedVisitor?!slide.has_image:!slide.image_path)return; frame.dataset.label='불러오는 중';
+      let data,error;try{if(lockedVisitor){const result=await sb.rpc('bear_read_locked_wardrobe_image',{...proof,p_slide:slide.id});error=result.error;if(typeof result.data==='string'&&result.data.startsWith('/9j/'))data={signedUrl:'data:image/jpeg;base64,'+result.data};}else{({data,error}=await sb.storage.from('wardrobe-images').createSignedUrl(slide.image_path,60));}}catch(e){error=e;}
+      if(!valid()||r!==renderToken)return;
+      if(error||!data?.signedUrl){frame.dataset.label=lockedVisitor?'이미지 없음 또는 소유자 동기화 필요':'이미지를 불러올 수 없음';return;}
+      if(customFrame?.dataset.hasImage==='true'){try{const response=await fetch(data.signedUrl,{credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Image fetch failed');const blob=await response.blob();if(blob.type!=='image/jpeg'||blob.size>10000000)throw Error('Invalid image');const imageData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});if(!valid()||r!==renderToken)return;const replacement=wardrobeTemplateFrame(design,{...slide,imageData});replacement.style.gridColumn='1 / -1';customFrame.replaceWith(replacement);frame.hidden=true;animateSlide(replacement,direction);return;}catch(e){if(!valid()||r!==renderToken)return;console.warn('Custom image fallback',e);}}
+      const im=make('img');im.alt='옷장 이미지';im.draggable=false;im.decoding='async';im.referrerPolicy='no-referrer';im.onload=()=>{if(valid()&&r===renderToken){frame.classList.remove('empty');animateSlide(im,direction);}};im.onerror=()=>{if(valid()&&r===renderToken)frame.dataset.label='이미지를 불러올 수 없음';};frame.append(im);im.src=data.signedUrl;
+    }
+    let touchStart=null;stage.style.touchAction='pan-y';
+    gallery.tabIndex=0;gallery.setAttribute('aria-label','페어 옷장 갤러리');counter.setAttribute('aria-live','polite');
+    gallery.addEventListener('keydown',e=>{if(slides.length<2||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();void show(index+(e.key==='ArrowRight'?1:-1));});
+    gallery.addEventListener('touchstart',e=>{touchStart=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+    gallery.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
+    gallery.addEventListener('touchend',e=>{if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart[0],dy=t.clientY-touchStart[1];touchStart=null;if(slides.length>1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)void show(index+(dx<0?1:-1));},{passive:true});
+    root.addEventListener('contextmenu',e=>e.preventDefault());
+    section.hidden=false; let started=false; section.ontoggle=()=>{updateLabel();if(section.open&&!started&&valid()){started=true;void show(0);}};
+  } catch(e){if(valid()){console.warn('Wardrobe preview unavailable',e);if(lockedVisitor){section.querySelector('summary').textContent='페어 옷장';content.textContent='옷장 정보를 불러오지 못했어요. 게시글을 다시 열어주세요.';section.hidden=false;}}}
+}
+
+async function ensureWardrobeImageCopy(owner,path,blob=null){
+ if(currentUser?.id!==owner||!hasWriteAccess()||!path.startsWith(owner+'/'))throw Error('옷장 이미지 소유자 확인 실패');
+ const {data:found,error:checkError}=await sb.from('wardrobe_image_copies').select('image_path').eq('owner_id',owner).eq('image_path',path).maybeSingle();if(checkError)throw checkError;if(found)return;
+ if(!blob){const result=await sb.storage.from('wardrobe-images').download(path);if(result.error||!result.data)throw result.error||Error('옷장 이미지 누락');blob=result.data;}
+ if(blob.size>10485760)throw Error('옷장 이미지 10MiB 초과');const bytes=new Uint8Array(await blob.arrayBuffer());if(bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)throw Error('옷장 JPEG 형식 오류');
+ const {error}=await sb.from('wardrobe_image_copies').upsert({owner_id:owner,image_path:path,jpeg_b64:bytesToB64(bytes)},{onConflict:'owner_id,image_path'});if(error)throw error;
+}
+async function cleanupWardrobePaths(paths){
+ if(!paths?.length)return;
+ const {error}=await sb.storage.from('wardrobe-images').remove(paths);if(error)throw error;
+ const {error:copyError}=await sb.rpc('bear_cleanup_wardrobe_copies',{p_paths:paths});if(copyError)throw copyError;
+}
+async function syncLockedWardrobeImages(){
+ if(!requireWriteAccess())return;
+ const owner=currentUser.id,button=document.getElementById('syncWardrobeImagesBtn');button.disabled=true;
+ try{let offset=0;const paths=new Set();while(true){const {data,error}=await sb.from('wardrobe_slides').select('id,image_path').eq('owner_id',owner).eq('is_public',true).not('image_path','is',null).order('id').range(offset,offset+199);if(error)throw error;for(const row of data||[])paths.add(row.image_path);if(!data||data.length<200)break;offset+=200;}
+ let done=0;for(const path of paths){await ensureWardrobeImageCopy(owner,path);toast(`옷장 이미지 동기화 ${++done}/${paths.size}`);}toast(`옷장 이미지 ${done}개 확인 완료`);
+ }catch(e){toast('옷장 이미지 동기화 실패: '+(e.message||String(e)));}finally{button.disabled=false;}
+}
+
+let wardrobeEditGeneration=0;
+let wardrobeDraftSave=null;
+async function openWardrobeEditor(postId){
+ const generation=++wardrobeEditGeneration, panel=document.getElementById('wardrobeEditor'), body=document.getElementById('wardrobeEditBody');
+ wardrobeDraftSave=null; panel.hidden=!hasWriteAccess(); panel.open=false; body.replaceChildren(); if(!hasWriteAccess())return;
+ const owner=currentUser.id, valid=()=>generation===wardrobeEditGeneration&&hasWriteAccess()&&currentUser.id===owner&&isEditingId===postId;
+ const el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x;};
+ const status=el('p','불러오는 중…');body.append(status);
+ try{
+ let w=null;if(postId){const {data,error}=await sb.from('wardrobes').select('id,design,revision').eq('owner_id',owner).eq('post_id',String(postId)).maybeSingle();if(error)throw error;w=data;}
+ let rows=[];if(w){const {data,error}=await sb.from('wardrobe_slides').select('*').eq('wardrobe_id',w.id).order('position');if(error)throw error;rows=data||[];const {data:check,error:checkError}=await sb.from('wardrobes').select('revision').eq('id',w.id).maybeSingle();if(checkError)throw checkError;if(check?.revision!==w.revision)throw Error('다른 기기에서 옷장이 변경되었습니다. 편집 화면을 다시 열어 주세요.');}
+ if(!valid())return;
+ let revision=w?.revision||null;
+ let savedPaths=new Set(rows.map(r=>r.image_path).filter(Boolean));
+ let design=normalizeWardrobeDesign(w?.design);
+ const settings=el('details');settings.append(el('summary','디자인 설정'));const fields=el('div'),preview=el('div');preview.className='tgx';const pg=el('div','갤러리 미리보기');pg.className='tgx-gallery';const pc=el('div');pc.className='tgx-card';const pn=el('div','캐릭터 이름');pn.className='tgx-name';const pb=el('button');pb.type='button';pb.className='tgx-copy';pb.disabled=true;const pt=el('div','프롬프트 미리보기');pt.className='tgx-text';pc.append(pn,pb,pt);preview.append(pg,pc);settings.append(fields,preview);
+ const templatePicker=el('select'), customInput=el('textarea'), customPreview=el('div');for(const [v,t] of [['glass','기본 글라스'],['custom','커스텀 HTML']]){const o=el('option',t);o.value=v;templatePicker.append(o);}customInput.maxLength=40000;customInput.placeholder='HTML 구조와 인라인 스타일 (data-slot: left_name, left_prompt, right_name, right_prompt 필수; image 선택)';const upload=el('input');upload.type='file';upload.accept='.html,.htm,text/html';upload.onchange=async()=>{const f=upload.files[0];if(!f)return;try{const text=await f.text();if(text.length>40000)throw Error('HTML은 40,000자 이하로 등록해 주세요.');customInput.value=text;customInput.oninput();}catch(e){alert(e.message);}};templatePicker.onchange=()=>{design.template=templatePicker.value;refreshDesign();};customInput.oninput=()=>{design.customHtml=customInput.value;refreshDesign();};settings.append(templatePicker,customInput,upload,customPreview);function refreshDesign(){templatePicker.value=design.template||'glass';customInput.value=design.customHtml||'';customInput.hidden=upload.hidden=templatePicker.value!=='custom';for(const label of fields.querySelectorAll('[data-glass-font]'))label.hidden=templatePicker.value==='custom';customPreview.replaceChildren();if(templatePicker.value!=='glass'){try{customPreview.append(wardrobeTemplateFrame(design,{left_name:'캐릭터 A',right_name:'캐릭터 B',left_prompt:'프롬프트 미리보기',right_prompt:'프롬프트 미리보기'}));}catch(e){customPreview.textContent=e.message;}}applyWardrobeDesign(preview,design);pb.textContent=design.copyLabel;pg.textContent=(design.icon==='none'?'':design.icon+' ')+design.openLabel;}
+ function renderDesignFields(){fields.replaceChildren();for(const [key,label,type] of [['ink','글자 색상','color'],['glass','배경 색상','color'],['opacity','갤러리 불투명도 (%)','range'],['cardOpacity','카드 불투명도 (%)','range'],['border','테두리 색상','color'],['borderOpacity','테두리 불투명도 (%)','range'],['button','버튼 배경색','color'],['buttonOpacity','버튼 불투명도 (%)','range'],['buttonInk','버튼 글자색','color'],['radius','모서리 반경','range'],['openLabel','열기 문구','text'],['closeLabel','닫기 문구','text'],['copyLabel','복사 문구','text'],['icon','아이콘','select'],['font','글꼴','select']]){const l=el('label',label),input=el(type==='select'?'select':'input');if(key==='font')l.dataset.glassFont='';if(type==='select'){for(const v of key==='font'?Object.keys(wardrobeFonts):['none','♡','✦','◇','☁']){const o=el('option',key==='font'?wardrobeFonts[v][0]:v==='none'?'없음':v);o.value=v;input.append(o);}}else{input.type=type;if(type==='range'){input.min=0;input.max=key==='radius'?48:100;}if(type==='text')input.maxLength=60;}input.value=design[key];const value=el('span',type==='range'?String(design[key]):'');input.oninput=()=>{design[key]=type==='range'?Number(input.value):input.value;if(type==='range')value.textContent=input.value;refreshDesign();};l.append(input,value);fields.append(l);}refreshDesign();}
+ renderDesignFields();const reset=el('button','기본 디자인 복원');reset.type='button';reset.onclick=()=>{design={...wardrobeDefaults};renderDesignFields();};settings.append(reset);body.append(settings);
+ const presets=el('details');presets.append(el('summary','디자인 프리셋 보관함'));const picker=el('select'),presetName=el('input'),presetStatus=el('p');presetName.placeholder='프리셋 이름';presetName.maxLength=120;let presetRows=[],presetBusy=false;
+ const presetButton=(label,action)=>{const b=el('button',label);b.type='button';b.onclick=async()=>{if(presetBusy||!valid())return;presetBusy=true;presets.inert=true;try{await action();}catch(e){presetStatus.textContent='실패: '+(e.message||String(e));}finally{presetBusy=false;presets.inert=false;}};return b;};
+ async function reloadPresets(selected){const {data,error}=await sb.from('wardrobe_presets').select('id,name,design').eq('owner_id',owner).order('name');if(error)throw error;if(!valid())return;presetRows=data||[];picker.replaceChildren();const blank=el('option','프리셋 선택');blank.value='';picker.append(blank);for(const r of presetRows){const o=el('option',r.name);o.value=r.id;picker.append(o);}picker.value=selected||'';}
+ function selectedPreset(){const r=presetRows.find(r=>r.id===picker.value);if(!r)throw Error('프리셋을 선택하세요');return r;}
+ function checkedName(){const n=presetName.value.trim();if(!n)throw Error('이름을 입력하세요');return n;}
+ picker.onchange=()=>{presetName.value=presetRows.find(r=>r.id===picker.value)?.name||'';};
+ presets.append(picker,presetName,presetButton('현재 디자인 저장',async()=>{const {data,error}=await sb.from('wardrobe_presets').insert({owner_id:owner,name:checkedName(),design:normalizeWardrobeDesign(design)}).select('id').single();if(error)throw error;await reloadPresets(data.id);presetStatus.textContent='프리셋 저장 완료';}),presetButton('적용',async()=>{design=normalizeWardrobeDesign(selectedPreset().design);renderDesignFields();presetStatus.textContent='적용됨 · 옷장 저장 시 반영';}),presetButton('이름 변경',async()=>{const r=selectedPreset();const {error}=await sb.from('wardrobe_presets').update({name:checkedName()}).eq('id',r.id).eq('owner_id',owner);if(error)throw error;await reloadPresets(r.id);presetStatus.textContent='이름 변경 완료';}),presetButton('현재 디자인으로 덮어쓰기',async()=>{const r=selectedPreset();if(!confirm('선택한 프리셋을 변경할까요?'))return;const {error}=await sb.from('wardrobe_presets').update({design:normalizeWardrobeDesign(design)}).eq('id',r.id).eq('owner_id',owner);if(error)throw error;await reloadPresets(r.id);presetStatus.textContent='프리셋 변경 완료';}),presetButton('삭제',async()=>{const r=selectedPreset();if(!confirm('선택한 프리셋을 삭제할까요?'))return;const {error}=await sb.from('wardrobe_presets').delete().eq('id',r.id).eq('owner_id',owner);if(error)throw error;await reloadPresets();presetName.value='';presetStatus.textContent='삭제 완료';}),presetStatus);settings.append(presets);reloadPresets().catch(e=>{if(valid())presetStatus.textContent='불러오기 실패: '+e.message;});
+ const list=el('div');let busy=false; const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.className='btn btn-ghost';b.onclick=fn;return b;};
+ function render(){list.replaceChildren();rows.forEach((r,i)=>{const box=el('div');box.className='boxed';box.append(el('strong',`슬라이드 ${i+1}`));
+ const file=el('input');file.type='file';file.accept='image/*';const hint=el('p',r.file?r.file.name:r.image_path?'기존 이미지 유지':'이미지 없음');file.onchange=()=>{if(file.files[0]){r.file=file.files[0];hint.textContent=r.file.name;}};box.append(file,hint,btn('이미지 제거',()=>{if(busy)return;r.file=null;r.image_path=null;render();}));
+ for(const [key,label] of [['left_name','왼쪽 이름'],['left_prompt','왼쪽 프롬프트'],['right_name','오른쪽 이름'],['right_prompt','오른쪽 프롬프트']]){const l=el('label',label),input=el(key.endsWith('prompt')?'textarea':'input');input.value=r[key]||'';input.oninput=()=>r[key]=input.value;l.append(input);box.append(l);}
+ const label=el('label','공개 슬라이드 (공개 글 또는 암호 해제 후 방문자 열람 가능)'),check=el('input');check.type='checkbox';check.checked=!!r.is_public;check.onchange=()=>r.is_public=check.checked;label.prepend(check);box.append(label);
+ box.append(btn('↑',()=>{if(!busy&&i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];render();}}),btn('↓',()=>{if(!busy&&i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];render();}}),btn('삭제',()=>{if(!busy){rows.splice(i,1);render();}}));list.append(box);});}
+ const add=btn('슬라이드 추가',()=>{if(!busy){if(rows.length>=200){status.textContent='슬라이드는 최대 200개까지 저장할 수 있습니다.';return;}rows.push({is_public:false});render();}});
+ const save=btn('옷장 별도 저장',()=>persistWardrobe(postId).catch(()=>{}));
+ async function persistWardrobe(targetId){if(busy||!valid()||!targetId)throw Error('옷장 편집 상태를 확인해주세요');busy=true;save.disabled=true;add.disabled=true;list.inert=true;settings.inert=true;status.textContent='저장 중…';const uploaded=[];let committed=false;try{
+ if(rows.length>200)throw Error('슬라이드는 최대 200개까지 저장할 수 있습니다.');
+ if(design.template==='custom')wardrobeTemplateFrame(design,{});
+ const payload=[];for(const r of rows){let path=r.image_path||null,mirrorBlob=null;if(r.file){const {blob}=await prepareImageForUpload(r.file);mirrorBlob=blob;if(!valid())throw Error('편집 화면이 변경되었습니다');path=owner+'/'+crypto.randomUUID()+'.jpg';const {error}=await sb.storage.from('wardrobe-images').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;uploaded.push(path);}
+ if(path&&r.is_public)await ensureWardrobeImageCopy(owner,path,mirrorBlob);
+ payload.push({image_path:path,is_public:!!r.is_public,left_name:r.left_name||'',left_prompt:r.left_prompt||'',right_name:r.right_name||'',right_prompt:r.right_prompt||''});}
+ if(!valid())throw Error('편집 화면이 변경되었습니다');const {data:nextRevision,error}=await sb.rpc('save_wardrobe_checked',{p_post:String(targetId),p_design:normalizeWardrobeDesign(design),p_slides:payload,p_revision:revision});if(error){if(error.message?.includes('WARDROBE_CONFLICT'))throw Error('다른 기기에서 옷장이 변경되었습니다. 현재 입력을 별도로 보관한 후 편집 화면을 다시 열어 주세요.');throw error;}revision=nextRevision;committed=true;const nextPaths=new Set(payload.map(r=>r.image_path).filter(Boolean));const obsolete=[...savedPaths].filter(p=>!nextPaths.has(p));savedPaths=nextPaths;rows=payload;status.textContent='옷장 저장 완료';render();if(obsolete.length){try{await cleanupWardrobePaths(obsolete);}catch(e){console.warn('Wardrobe cleanup deferred',e);status.textContent='옷장 저장 완료 · 이전 이미지 정리 확인 필요';}}if(currentDetailId===targetId)void loadWardrobePreview(targetId);
+ }catch(err){status.textContent='저장 실패: '+(err.message||String(err));if(!committed&&uploaded.length){console.warn('Wardrobe upload cleanup deferred: commit status uncertain',uploaded);status.textContent+=' · 업로드 이미지 정리 확인 필요';}throw err;}finally{busy=false;save.disabled=false;add.disabled=false;list.inert=false;settings.inert=false;}}
+ status.textContent=postId?'기존 게시글에서 옷장을 별도로 저장합니다.':'게시글 저장 시 옷장도 함께 저장됩니다.';body.append(list,add,save);save.hidden=!postId;if(!postId)wardrobeDraftSave={generation,save:async id=>{if(rows.length)await persistWardrobe(id);}};render();
+ }catch(err){if(valid())status.textContent='옷장 불러오기 실패: '+(err.message||String(err));}
+}
+
 </script>
 </body>
 </html>
